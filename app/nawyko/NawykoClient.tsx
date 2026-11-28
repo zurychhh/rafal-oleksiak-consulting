@@ -6,7 +6,7 @@ import { FAQ, NK_CHAPTERS } from './content'
 import { DEMO_BRAND, contrast, inkOn, mix, monogram, onColour, useBrand } from '../lib/brand-engine'
 import './cockpit-scroll.css'
 import './step-pin.css'
-import { useStepPin } from './step-pin'
+import { SP_PIN_NARROW_Q, pinForced, useStepPin } from './step-pin'
 
 /* Enquiry mieszka w ./Enquiry (przebieg 4): /work/genactiv importuje sam formularz, bez calej sceny. */
 export { Enquiry }
@@ -1890,8 +1890,19 @@ function RX(day: number) {
 /* ── runda 4 (j) → R6': FAQ kupujacego jako chipy; odpowiedz jako dymek wiadomosci. Pelna lista w <details> ukrytych wizualnie. ── */
 function Faq() {
   const [at, setAt] = useState(0)
+  // PILNE TERAZ 3 pkt 3: FAQ jako przypięta scena (desktop i telefon) — kolejne pytanie odsłania przewijanie, chip = skrót
+  const sp = useStepPin(FAQ.length, NO_IDS)
+  const cur = sp.pinned ? sp.step : at
   return (
-    <section className="nk-faq" id="faq" aria-labelledby="nk-faq-h">
+    <section
+      className="nk-faq nk-sp nk-sp-faq"
+      id="faq"
+      aria-labelledby="nk-faq-h"
+      ref={sp.sec}
+      data-pin={sp.pinned ? (sp.narrow ? 'narrow' : '') : undefined}
+    >
+      <div className="nk-sp-pin" ref={sp.pin}>
+      <div className="nk-sp-fit" data-sp-fit="">
       <div className="nk-caps nk-lab">
         <span className="nk-who">For you</span>
         <span className="nk-labrest">Questions</span>
@@ -1900,33 +1911,50 @@ function Faq() {
         FAQ: six answers you need before the first call.
       </h2>
       <p className="nk-one">Daily use, health data, reward cost, setup, pharmacy purchases, consent.</p>
+      <div className="nk-sp-count nk-sp-count-faq" aria-hidden="true" data-sp-anchor="">
+        {cur + 1} of {FAQ.length}
+        <span className="nk-sp-prog" ref={sp.prog}>
+          {FAQ.map((f, i) => (
+            <i key={f.q} className={i < cur ? 'is-past' : i === cur ? 'is-on' : ''}>
+              <b />
+            </i>
+          ))}
+        </span>
+      </div>
+      <div className="nk-qa-zoom" data-sp-zoom="">
       <div className="nk-qa-chips" role="group" aria-label="Pick a question">
         {FAQ.map((f, i) => (
           <button
             key={f.q}
             type="button"
             className="nk-qa-chip"
-            aria-pressed={at === i}
+            aria-pressed={cur === i}
             aria-controls="nk-qa-ans"
-            onClick={() => setAt(i)}
+            onClick={() => {
+              setAt(i)
+              sp.go(i)
+            }}
           >
             {f.q}
           </button>
         ))}
       </div>
-      <div className="nk-qa-ans" id="nk-qa-ans" aria-live="polite">
-        <div className="nk-qa-thread" key={at}>
-          <p className="nk-qa-q">{FAQ[at].q}</p>
+      <div className="nk-qa-ans" id="nk-qa-ans" aria-live="polite" data-sp-end="">
+        <div className="nk-qa-thread" key={cur}>
+          <p className="nk-qa-q">{FAQ[cur].q}</p>
           <div className="nk-qa-msg">
             <span className="nk-qa-av" aria-hidden="true">
               R
             </span>
             <div>
               <small>Rafał</small>
-              <p>{FAQ[at].a}</p>
+              <p>{FAQ[cur].a}</p>
             </div>
           </div>
         </div>
+      </div>
+      </div>
+      </div>
       </div>
       {/* pelna lista pytan i odpowiedzi (czytniki, wyszukiwarki, FAQPage JSON-LD, bramka inwentarza czyta summary) */}
       <div className="nk-qa-sr">
@@ -2036,6 +2064,9 @@ const rowAtStart = (row: HTMLElement | null) => !row || row.scrollLeft <= 8
 /* spec 36 B: na desktopie (ten sam warunek co w cockpit-scroll.css) kokpit jest przypieta scena z torem 6 x 45svh (R6' q3 B: szosta zakladka „Pack rhythm”),
    zakladka = funkcja przewiniecia, klik/klawiatura = plynny skok do odcinka. Bez JS: wszystkie panele jeden pod drugim. */
 const CK_PIN_Q = '(min-width:900px) and (min-height:600px) and (prefers-reduced-motion: no-preference)'
+const CK_PAD_N = 8 // telefon: odstep rzedu zakladek od gory okna w przypietej scenie
+const CK_DWELL_N = 0.35 // telefon: postoj na krok (35 % wysokosci okna) poza przewinieciem nadmiaru panelu
+const CK_LEAD_N = 0.25 // czesc postoju przed przewijaniem tresci panelu (reszta po nim, przed nastepna zakladka)
 
 function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
   const [cur, setCur] = useState(0)
@@ -2044,6 +2075,14 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
   // przed hydratacja (i bez JS) zadnego `hidden` — wszystkie panele widoczne; ten sam HTML na serwerze i w 1. renderze
   const [ready, setReady] = useState(false)
   const [pinned, setPinned] = useState(false)
+  // PILNE TERAZ 3 pkt 3: telefon (< 900 px, wysokosc >= 560) — przypieta scena od rzedu zakladek w dol; panel wyzszy niz scena
+  // przewija sie WEWNATRZ przypietej sceny (1:1 z przewijaniem strony), potem nastepna zakladka. Nic nie jest wycinane (Z-05).
+  const [narrow, setNarrow] = useState(false)
+  const isNarrow = useRef(false)
+  const stage = useRef<HTMLDivElement>(null)
+  // geometria telefonu: head = odleglosc rzedu zakladek od gory sceny, pad = padding-top sekcji, dw = postoj na krok,
+  // ov[i] = ile panel i wystaje poza scene, cum[i] = poczatek odcinka i w torze
+  const geoN = useRef<{ head: number; pad: number; dw: number; ov: number[]; cum: number[]; total: number } | null>(null)
   const list = useRef<HTMLDivElement>(null)
   const sec = useRef<HTMLElement>(null)
   const pin = useRef<HTMLDivElement>(null)
@@ -2066,6 +2105,8 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
     const p = pin.current
     if (!s || !p) return null
     const r = s.getBoundingClientRect()
+    const g = geoN.current
+    if (isNarrow.current) return g ? { top: r.top + window.scrollY + g.head + g.pad, r, seg: 0 } : null
     const run = r.height - p.offsetHeight
     return run > 40 ? { top: r.top + window.scrollY, r, seg: run / CK_TABS.length } : null
   }
@@ -2087,6 +2128,11 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
     const t = track()
     if (!t) return
     lock.current = smooth ? { i, until: performance.now() + 1600 } : null
+    const g = geoN.current
+    if (isNarrow.current) {
+      if (g) window.scrollTo({ top: Math.round(t.top + g.cum[i] + (i > 0 ? 2 : 0)), behavior: smooth ? 'smooth' : 'auto' })
+      return
+    }
     // recenzja 47: cel w glebi odcinka (nie +1 px na jego poczatku) — zmiana geometrii w trakcie skoku (pasek cookies
     // zmienia --consent-h) nie przerzuca juz na poprzednia zakladke; dla zakladki 0 bez zmian
     const into = i > 0 ? Math.min(t.seg * 0.25, 120) : 1
@@ -2126,7 +2172,7 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
     const el = document.getElementById(CK_TABS[cur].id)
     if (!el) return
     el.style.zoom = ''
-    if (!pinned) return
+    if (!pinned || narrow) return
     let z = 1
     for (let k = 0; k < 3 && el.scrollHeight > el.clientHeight + 1; k++) {
       z = Math.max(0.7, Math.floor(z * (el.clientHeight / el.scrollHeight) * 98) / 100)
@@ -2135,7 +2181,73 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
     return () => {
       el.style.zoom = ''
     }
-  }, [cur, pinned, vw])
+  }, [cur, pinned, narrow, vw])
+
+  /* telefon: dopasowanie toru — wysokosc sceny = okno minus pasek cookies (+ naglowek, ktory odjezdza w gore), panele mierzone
+     po kolei (chwilowo bez `hidden`), odcinek i = nadmiar panelu + postoj. Tylko przy zmianie okna / paska cookies. */
+  useLayoutEffect(() => {
+    const s = sec.current
+    const p = pin.current
+    const st = stage.current
+    const rw = list.current?.parentElement
+    if (!s || !p || !st || !rw) return
+    if (!narrow || !ready) {
+      geoN.current = null
+      s.style.removeProperty('--ck-h')
+      s.style.removeProperty('--ck-head')
+      CK_TABS.forEach((t) => {
+        const el = document.getElementById(t.id)
+        if (el) el.style.transform = ''
+      })
+      return
+    }
+    const head = Math.max(0, Math.round(rw.getBoundingClientRect().top - p.getBoundingClientRect().top - CK_PAD_N))
+    s.style.setProperty('--ck-head', head + 'px')
+    const pad = parseFloat(getComputedStyle(s).paddingTop) || 0
+    const sh = st.clientHeight
+    const ov = CK_TABS.map((t) => {
+      const el = document.getElementById(t.id)
+      if (!el) return 0
+      const was = el.hidden
+      el.hidden = false
+      el.style.transform = ''
+      const h = el.offsetHeight
+      el.hidden = was
+      return Math.max(0, h - sh)
+    })
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:' + CK_DWELL_N * 100 + 'svh;width:1px;top:0'
+    document.body.appendChild(probe)
+    const dw = Math.round(probe.getBoundingClientRect().height) || Math.round(window.innerHeight * CK_DWELL_N)
+    probe.remove()
+    const cum: number[] = []
+    let total = 0
+    ov.forEach((o) => {
+      cum.push(total)
+      total += o + dw
+    })
+    geoN.current = { head, pad, dw, ov, cum, total }
+    s.style.setProperty('--ck-h', Math.round(pad + p.offsetHeight + total) + 'px')
+    requestAnimationFrame(() => window.dispatchEvent(new Event('scroll')))
+  }, [narrow, ready, vw])
+
+  /* telefon: fokus z klawiatury na elemencie panelu, ktory lezy poza widoczna czescia sceny — przewin strone tak, zeby byl widoczny */
+  const onStageFocus = (e: React.FocusEvent) => {
+    const g = geoN.current
+    const t = track()
+    const st = stage.current
+    if (!isNarrow.current || !g || !t || !st) return
+    const el = e.target as HTMLElement
+    const i = at.current
+    const pn = document.getElementById(CK_TABS[i].id)
+    if (!pn || !pn.contains(el) || el === pn) return
+    const rel = el.getBoundingClientRect().top - pn.getBoundingClientRect().top
+    const want = Math.min(g.ov[i], Math.max(0, rel - 24))
+    const sr = st.getBoundingClientRect()
+    const er = el.getBoundingClientRect()
+    if (er.top >= sr.top && er.bottom <= sr.bottom) return
+    window.scrollTo({ top: Math.round(t.top + g.cum[i] + g.dw * CK_LEAD_N + want), behavior: 'auto' })
+  }
 
   /* przypiecie + zakladka z przewijania (rAF, setState tylko przy zmianie zakladki) + kotwice /nawyko#paths itd. */
   useEffect(() => {
@@ -2152,6 +2264,28 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
       if (!isPin.current) return
       const t = track()
       if (!t) return
+      const g = geoN.current
+      if (isNarrow.current) {
+        if (!g) return
+        const d = Math.min(g.total - 0.5, Math.max(0, window.scrollY - t.top))
+        let k = 0
+        while (k < CK_TABS.length - 1 && d >= g.cum[k + 1]) k++
+        const loc = d - g.cum[k]
+        const y = Math.min(g.ov[k], Math.max(0, loc - g.dw * CK_LEAD_N))
+        prog.current?.style.setProperty('--f', Math.min(1, loc / (g.ov[k] + g.dw)).toFixed(3))
+        const l = lock.current
+        if (l && k !== l.i && performance.now() < l.until) return
+        if (l) lock.current = null
+        const el = document.getElementById(CK_TABS[k].id)
+        if (el) el.style.transform = y ? `translate3d(0,${-Math.round(y)}px,0)` : ''
+        if (k !== at.current) {
+          const old = document.getElementById(CK_TABS[at.current].id)
+          if (old) old.style.transform = ''
+          show(k)
+          clearHash(k)
+        }
+        return
+      }
       const pos = Math.min(CK_TABS.length - 0.0001, Math.max(0, -t.r.top / t.seg))
       const i = Math.floor(pos)
       // spec 41 C: postep od punktu ladowania skoku (cel w glebi odcinka), nie od poczatku odcinka — po kliku pasek startuje od 0
@@ -2192,10 +2326,20 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
       })
     }
     // ta sama straz co w scenie hero: pod automatyzacja (qa.js, WebKit) uklad statyczny
+    let mqn: MediaQueryList | null = null
+    try {
+      mqn = window.matchMedia(SP_PIN_NARROW_Q)
+    } catch {
+      /* bez matchMedia — zakladki na klik */
+    }
     const sync = () => {
-      const p = !!mq?.matches && !navigator.webdriver
-      isPin.current = p
-      setPinned(p)
+      const ok = !navigator.webdriver || pinForced()
+      const w = !!mq?.matches && ok
+      const nn = !w && !!mqn?.matches && ok
+      isPin.current = w || nn
+      isNarrow.current = nn
+      setPinned(w || nn)
+      setNarrow(nn)
       on()
     }
     // kotwica z wejscia: zapamietana teraz, bo pierwszy odczyt przewijania (pozycja z natywnego skoku do #id w ukladzie
@@ -2211,13 +2355,25 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
     sync()
     fit()
     mq?.addEventListener('change', sync)
+    mqn?.addEventListener('change', sync)
     const onHash = () => go()
     window.addEventListener('hashchange', onHash)
     window.addEventListener('resize', fit)
     window.addEventListener('scroll', on, { passive: true })
     window.addEventListener('scrollend', stop)
+    // pasek cookies zmienia --consent-h (wysokosc sceny telefonu) bez zdarzenia resize — tylko przy zmianie tej zmiennej
+    let consent = ''
+    const mo = new MutationObserver(() => {
+      const c = document.documentElement.style.getPropertyValue('--consent-h')
+      if (c === consent) return
+      consent = c
+      fit()
+    })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
     return () => {
+      mo.disconnect()
       mq?.removeEventListener('change', sync)
+      mqn?.removeEventListener('change', sync)
       window.removeEventListener('hashchange', onHash)
       window.removeEventListener('resize', fit)
       window.removeEventListener('scroll', on)
@@ -2241,7 +2397,7 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
   })
 
   return (
-    <section className="nk-cockpit" id="cockpit" aria-labelledby="nk-ck-h" style={vars} ref={sec} data-pin={pinned ? '' : undefined}>
+    <section className="nk-cockpit" id="cockpit" aria-labelledby="nk-ck-h" style={vars} ref={sec} data-pin={pinned ? (narrow ? 'narrow' : '') : undefined}>
       <div className="nk-ck-pin" ref={pin}>
         <div className="nk-ck-head">
           <div className="nk-caps nk-lab">
@@ -2284,7 +2440,7 @@ function BrandCockpit({ skin, brand }: { skin: Skin; brand: string }) {
             </i>
           ))}
         </div>
-        <div className="nk-ck-stage nk-r4 nk-r5c" data-dark={contrast(colour, '#0E0F12') < 2 ? '' : undefined}>
+        <div className="nk-ck-stage nk-r4 nk-r5c" ref={stage} onFocusCapture={onStageFocus} data-dark={contrast(colour, '#0E0F12') < 2 ? '' : undefined}>
           <MoreScenes brand={brand} panel={panel} />
           <ProofPanel brand={brand} panel={panel} />
           <NeverScene skin={skin} brand={brand} panel={panel} />
@@ -2362,11 +2518,11 @@ function RhythmScene({ skin, brand, panel }: { skin: Skin; brand: string; panel:
   const { play: playPhone, arm: armPhone, rest: restPhone } = phone
   const startChart = useCallback(() => {
     playChart()
-    if (ref.current?.closest('.nk-cockpit[data-pin]')) playPhone() // przypiety kokpit: kropki i licznik razem
+    if (ref.current?.closest('.nk-cockpit[data-pin=""]')) playPhone() // przypiety kokpit: kropki i licznik razem
   }, [playChart, playPhone])
   const seePhone = useCallback(
     (part: number) => {
-      if (ref.current?.closest('.nk-cockpit[data-pin]')) return // tu telefon idzie z wykresem
+      if (ref.current?.closest('.nk-cockpit[data-pin=""]')) return // tu telefon idzie z wykresem
       if (part >= RHYTHM_IN) playPhone()
       else if (part > 0) armPhone()
       else restPhone()
@@ -2396,7 +2552,7 @@ function RhythmScene({ skin, brand, panel }: { skin: Skin; brand: string; panel:
             if (part >= RHYTHM_IN) startChart()
             else if (!e.isIntersecting) {
               restChart()
-              if (ref.current?.closest('.nk-cockpit[data-pin]')) restPhone()
+              if (ref.current?.closest('.nk-cockpit[data-pin=""]')) restPhone()
             }
           } else seePhone(part)
         }
