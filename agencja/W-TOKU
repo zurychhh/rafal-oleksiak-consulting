@@ -1,3 +1,4 @@
-start: Sat Nov 28 13:38:24 CET 2026
-punkt: PILNE TERAZ 3 pkt 1 (Cashback + Any store engine przypięte na 390) + pkt 2 bramka pin-every-section
-pliki: app/nawyko/* (loyalty, integrations, step-pin), scripts/pin-every-section*
+start: Sat Nov 28 14:38:47 CET 2026
+punkt: PILNE TERAZ 3 pkt 3 (#cockpit przypiety na 390 + #faq przypiete 390/1440, ?pin=1 w WebKit dla kokpitu)
+pliki: app/nawyko/Cockpit.tsx, cockpit-scroll.css, FAQ w NawykoClient.tsx/nawyko.css; step-pin.* tylko jesli konieczne
+uwaga: poprzedni przebieg 13:38 (pkt 1-2) skonczyl push 14:35; jego wyniki gates w osobnym commicie
