@@ -269,7 +269,29 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
     (e: React.FocusEvent) => {
       if (!isPin.current) return
       const host = (e.target as HTMLElement).closest<HTMLElement>('[data-sp-step]')
-      if (!host) return
+      if (!host) {
+        /* PILNE 3 resztka (d), recenzja 62: element sceny poza krokami (np. link pod schematem w #integrations) leży na
+           telefonie pod dolną krawędzią przypiętej sceny — sticky nie da się „przewinąć do niego”. Fokus z klawiatury →
+           koniec toru (dół sekcji przy dole okna minus pasek cookies): scena się odpina i element jest w oknie (WCAG 2.4.11). */
+        const t = e.target as HTMLElement
+        const s = sec.current
+        if (!s || !s.contains(t)) return
+        // recenzja 64: tylko fokus z klawiatury — klik myszą w częściowo widoczny link nie może przesunąć go spod kursora
+        try {
+          if (!t.matches(':focus-visible')) return
+        } catch {
+          /* bez :focus-visible — jak dotąd */
+        }
+        requestAnimationFrame(() => {
+          const consent = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--consent-h')) || 0
+          const r = t.getBoundingClientRect()
+          const vis = window.innerHeight - consent
+          if (r.height && r.top >= 0 && r.bottom <= vis) return
+          lock.current = null
+          window.scrollTo({ top: Math.round(window.scrollY + s.getBoundingClientRect().bottom - vis), behavior: 'auto' })
+        })
+        return
+      }
       const k = Number(host.dataset.spStep)
       if (Number.isFinite(k) && (k > at.current || (isNarrow.current && k < at.current))) go(k)
     },

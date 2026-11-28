@@ -138,6 +138,9 @@ for route in "${ROUTES[@]}"; do
     # >= (opcje - 1) razy; 390 i 1440, Chromium i WebKit (?pin=1 tylko na localhost). FAIL wypisuje sekcje bez przypiecia.
     TMO=$((TMO * 4)) run_expect '^PINEVERY PASS' "$route" "pin-every-section" "$LOGDIR/$slug-pin-every.log" \
       node scripts/pin-every-section.mjs "$url" 390x844 1440x900
+    # PILNE 3 resztka (d), recenzja 62: Tab/Shift+Tab po przypietych scenach — kazdy fokus w oknie (WCAG 2.4.11), z paskiem cookies
+    TMO=$((TMO * 4)) run_expect '^pin-focus: PASS' "$route" "pin-focus" "$LOGDIR/$slug-pin-focus.log" \
+      node scripts/pin-focus-check.mjs "$url" 390x844 375x667 360x740 1440x900 1100x620
     for w in 390 1440; do
       TMO=$((TMO * 4)) WK_W=$w run_expect '^PINEVERY-WK PASS' "$route" "pin-every-wk-$w" "$LOGDIR/$slug-pin-every-wk-$w.log" \
         xvfb-run -a python3 -I scripts/pin-every-section-webkit.py "$url" "agencja/podglad/gates-wk-pes"
