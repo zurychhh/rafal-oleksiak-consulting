@@ -10,6 +10,8 @@ import chromiumExeMod from './chromium-exe.cjs'; const { chromiumExe } = chromiu
 // navigator.webdriver = false (jak cockpit-pin-check), inaczej sceny nie sa przypiete.
 // Uzycie: node scripts/step-pin-check.mjs <url /nawyko> [WxH ...]   Kod 1 = FAIL, 2 = blad uzycia. Tylko localhost.
 import { chromium } from 'playwright'
+import { readFileSync } from 'node:fs'
+const PES_JS = readFileSync(new URL('./pin-every-section.js', import.meta.url), 'utf8')
 
 const args = process.argv.slice(2)
 const url = args[0]
@@ -101,6 +103,51 @@ for (const [W, H] of vps) {
       checks++
       if (o.op < 0.9 || !o.vis) bad(`${W}x${H} wejscie #${a}: opacity ${o.op}, w oknie ${o.vis}`)
       await q.close()
+    }
+  }
+  // PILNE 3 resztka (b), R53.2: #cockpit i #faq na telefonie — prawdziwa zmiana rozmiaru W→W-30→W w srodku toru nie zmienia kroku;
+  // (a) w kazdym kroku kokpitu aktywna zakladka lezy w calosci w rzedzie i NIE pod okraglym przyciskiem „›” (przewijanie w dol i w gore)
+  if (narrow && wantPin) {
+    await p.addScriptTag({ content: PES_JS })
+    for (const id of ['cockpit', 'faq']) {
+      const s0 = await p.evaluate((id) => { const e = document.getElementById(id); const r = e.getBoundingClientRect(); return { y: r.top + scrollY, h: r.height } }, id)
+      const marks = [] // [y, sig] przy kazdej zmianie kroku
+      let last = null
+      for (let y = s0.y - 100; y < s0.y + s0.h; y += 50) {
+        await p.evaluate((y) => scrollTo(0, y), Math.round(y)); await p.waitForTimeout(90)
+        const sg = await p.evaluate((id) => PES.sig(id), id)
+        if (sg !== last) { marks.push([y, sg]); last = sg }
+      }
+      const steps = marks.length - 1
+      checks++; if (steps < 3) { bad(`${W}x${H} #${id}: tylko ${steps} zmian kroku przy przewijaniu`); continue }
+      if (id === 'cockpit') {
+        for (const dir of [1, -1]) {
+          const seq = dir === 1 ? marks.slice(1) : marks.slice(1).reverse()
+          for (const [y] of seq) {
+            await p.evaluate((y) => scrollTo(0, y), Math.round(y + 120)); await p.waitForTimeout(450)
+            const o = await p.evaluate(() => {
+              const row = document.querySelector('#cockpit .nk-ck-tabs'); const t = row.querySelector('[aria-selected="true"]'); const m = document.querySelector('#cockpit .nk-ck-more')
+              const rr = row.getBoundingClientRect(), a = t.getBoundingClientRect()
+              const mr = m && !m.hidden ? m.getBoundingClientRect() : null
+              return { i: [...row.children].indexOf(t), l: a.left - rr.left, r: rr.right - a.right, under: mr && mr.width ? a.right - mr.left : -1 }
+            })
+            checks++
+            if (o.under > 0) bad(`${W}x${H} #cockpit zakladka ${o.i + 1} (${dir > 0 ? 'w dol' : 'w gore'}): ${Math.round(o.under)} px pod przyciskiem „›”`)
+            else if (o.l < -1 || o.r < -1) bad(`${W}x${H} #cockpit zakladka ${o.i + 1}: poza rzedem (l ${Math.round(o.l)}, r ${Math.round(o.r)})`)
+          }
+        }
+      }
+      // srodek drugiego kroku (miedzy 2. a 3. zmiana) → resize W-30 → W
+      const ym = Math.round((marks[2][0] + marks[3][0]) / 2)
+      await p.evaluate((y) => scrollTo(0, y), ym); await p.waitForTimeout(600)
+      const before = await p.evaluate((id) => PES.sig(id), id)
+      await p.setViewportSize({ width: W - 30, height: H }); await p.waitForTimeout(800)
+      const mid = await p.evaluate((id) => PES.sig(id), id)
+      await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(800)
+      const after = await p.evaluate((id) => PES.sig(id), id)
+      checks += 2
+      if (mid.split('|')[0] !== before.split('|')[0]) bad(`${W}x${H} #${id} resize ${W}→${W - 30} w srodku toru: krok ${before} → ${mid}`)
+      if (after.split('|')[0] !== before.split('|')[0]) bad(`${W}x${H} #${id} resize ${W - 30}→${W}: krok ${before} → ${after}`)
     }
   }
   console.log(`${W}x${H} pin=${wantPin} ok`)
