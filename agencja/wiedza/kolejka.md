@@ -3,6 +3,7 @@
 Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie albo w regułach → linia w `agencja/postep-uczenia.md`.
 
 ## Do przerobienia (w tej kolejności)
+- ~~Przewijane rzędy z nakładką — `scroll-padding` a snap i `scrollIntoView` (MDN CSS Scroll Snap, CSSWG)~~ (28.11 17:38: technika dla `revealTab` kokpitu na 390)
 - ~~Zdarzenia: kolejność kroków renderowania (resize → scroll → rAF) — specyfikacja HTML / atotic~~ (28.11 PILNE 3 pkt 3: krok sceny z ticku, nie z obsługi resize)
 19. ~~Animacja do rozmiaru auto — `interpolate-size` (caniuse, Chrome Developers)~~ (28.11 R6' p13: tylko Chromium → `max-width` ze stałą granicą w pigułce `/work/genactiv`). Następne: NN/g o stronach studiów przypadków B2B (case study) pod `/work/genactiv`.
 22. ~~B2B — czego kupujący szuka przed kontaktem (NN/g „B2B Website Usability”)~~ (28.11 R6' p14: forma ceny przy formularzu → decyzja R6'q14-A). ~~NN/g o studiach przypadków~~ (28.11 R6' p16: raport NN/g „B2B Website Usability” wymienia „Proof of business benefits: Case studies” jako osobny temat, artykuł: „You must establish a certain level of credibility before people are willing to give out their contact information” — szczegóły raportu za paywallem; zmiana: pytanie „czy przed formularzem jest dowód wiarygodności i jak daleko” w każdym zleceniu recenzenta zapytań, wzmacnia R6'q14-A pkt 4). ~~Struktura strony studium przypadku~~ (28.11 R6' p17: Genesys Growth, treść dostępna → N17-3).
