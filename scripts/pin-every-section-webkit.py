@@ -1,7 +1,7 @@
 # PILNE TERAZ 3 pkt 2: bramka pin-every-section w silniku Safari (WebKitGTK). Ten sam pomiar co Chromium
 # (scripts/pin-every-section.js). WebKitGTK pod automatyzacja ma navigator.webdriver = true, a strona wtedy nie przypina —
 # dlatego adres dostaje ?pin=1 (dziala tylko na localhost, pinForced() w app/nawyko/step-pin.ts). Sekcje, ktore nie
-# znaja ?pin=1 (kokpit, final — wlasne mechanizmy), wypisuje jako „NIEZNANE-WD” zamiast FAIL/PASS.
+# znaja ?pin=1 (final — wlasny mechanizm; kokpit zna ?pin=1 od 28.11 pkt 3), wypisuje jako „NIEZNANE-WD” zamiast FAIL/PASS.
 # Uzycie: WK_W=390|1440 xvfb-run -a python3 -I scripts/pin-every-section-webkit.py http://localhost:3000/nawyko agencja/podglad/x
 import os, sys, time
 from selenium import webdriver
@@ -15,7 +15,7 @@ url = url + ("&" if "?" in url else "?") + "pin=1"
 W = int(os.environ.get("WK_W", "390"))
 H = 844 if W < 800 else 900
 PES = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pin-every-section.js")).read()
-WD_OWN = {"cockpit", "finale"}  # wlasne mechanizmy przypiecia ze straza webdriver (bez ?pin=1)
+WD_OWN = {"finale"}  # wlasny mechanizm przypiecia finalu ze straza webdriver; kokpit zna ?pin=1 od PILNE TERAZ 3 pkt 3
 opts = Options()
 opts.add_argument("--automation")
 drv = webdriver.WebKitGTK(options=opts, service=Service("/usr/bin/WebKitWebDriver"))

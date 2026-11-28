@@ -136,3 +136,24 @@
     .nk-cockpit[data-pin] .nk-never .nk-nv-end{margin-top:8px;font-size:13px;}
   }
 }
+
+/* PILNE TERAZ 3 pkt 3 (doradca 28.11 13:36): telefon i waskie okno (< 900 px, wysokosc >= 560, bez ograniczenia ruchu) — kokpit
+   jako przypieta scena. Przypiety jest kawalek od rzedu zakladek w dol (naglowek odjezdza w gore: sticky z ujemnym top =
+   --ck-head z JS), wysokosc widocznej czesci = okno minus pasek cookies. Panel (927–1431 px na 390) jest wyzszy niz scena, wiec
+   jego tresc przesuwa sie WEWNATRZ sceny razem z przewijaniem strony (translate z JS, 1:1), a po jego koncu przychodzi nastepna
+   zakladka. Tor (--ck-h) = suma nadmiarow paneli + postoj 35svh na zakladke. Bez JS / reduced-motion / nizej niz 560 px atrybut
+   data-pin="narrow" nie powstaje i kokpit jest jak dotad (zakladki na klik). */
+@media (max-width:899.98px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+  .nk .nk-cockpit[data-pin="narrow"][style*="--ck-h"]{height:var(--ck-h);padding-bottom:0;box-sizing:border-box;}
+  .nk-cockpit[data-pin="narrow"][style*="--ck-h"] .nk-ck-pin{position:sticky;top:calc(-1 * var(--ck-head,0px));
+    height:calc(100svh - var(--consent-h,0px) + var(--ck-head,0px));box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:10px;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-head{flex:none;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-rowwrap{flex:none;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:10px;flex:none;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-prog i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-prog b{display:block;height:100%;background:var(--hi);transform-origin:0 50%;transform:scaleX(0);}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-prog .is-past b{transform:none;}
+  .nk-cockpit[data-pin="narrow"] .nk-ck-prog .is-on b{transform:scaleX(var(--f,0));}
+  .nk-cockpit[data-pin="narrow"][style*="--ck-h"] .nk-ck-stage{flex:1 1 auto;min-height:0;margin-top:10px;position:relative;}
+  .nk-cockpit[data-pin="narrow"][style*="--ck-h"] .nk-ck-stage > section{will-change:transform;}
+}

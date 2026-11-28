@@ -4,13 +4,14 @@
    kokpit „For you”: >= 900 x 600 i bez ograniczenia ruchu. Ponizej progu (telefon, niskie okno), bez JS i w reduced-motion
    sekcja jest jak dotad: wszystkie opcje pod soba. Telefon 390: kafel „Points and levels” (536 px) + naglowek nie mieszcza sie
    z paskiem cookies — zgodnie ze specem bez przypiecia (pomiar w recenzji 60). */
-.nk-sp-nav,.nk-sp-count-int{display:none;}
+.nk-sp-nav,.nk-sp-count-int,.nk-sp-count-faq{display:none;}
 
 @media (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
   /* tor: n odcinkow + ekran; w srodku sticky top:0, wysokosc = ekran minus pasek cookies */
   .nk :is([data-nk-pin] .nk-sp, .nk-sp[data-pin]){padding:0!important;display:block;scroll-margin-top:0;}
   .nk :is([data-nk-pin] .nk-sp-loy, .nk-sp-loy[data-pin]){height:calc(3 * 60svh + 100svh);}
   .nk :is([data-nk-pin] .nk-sp-int, .nk-sp-int[data-pin]){height:calc(7 * 40svh + 100svh);}
+  .nk :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]){height:calc(6 * 40svh + 100svh);}
   :is([data-nk-pin] .nk-sp, .nk-sp[data-pin]) .nk-sp-pin{position:sticky;top:0;height:calc(100svh - var(--consent-h,0px));box-sizing:border-box;
     display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:clamp(18px,4svh,48px) var(--m) clamp(14px,3svh,36px);overflow:hidden;}
   :is([data-nk-pin] .nk-sp, .nk-sp[data-pin]) .nk-sp-fit{flex:none;min-width:0;width:100%;}
@@ -57,6 +58,14 @@
   :is([data-nk-pin] .nk-sp-int, .nk-sp-int[data-pin]) .nk-store-facts{margin-top:clamp(14px,2.4svh,32px);}
   .nk-sp-int[data-pin] .nk-store-node b,.nk-sp-int[data-pin] .nk-store-ad b{transition:opacity .3s ease;}
 
+  /* C. FAQ (PILNE TERAZ 3 pkt 3): pytanie wybiera przewijanie, chip = skrot; licznik nad chipami */
+  :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]) .nk-sp-count-faq{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;
+    max-width:960px;margin-top:clamp(14px,2.4svh,28px);}
+  :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]) .nk-sp-prog i{background:rgba(14,15,18,.16);}
+  :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]) .nk-sp-prog b{background:var(--ink);}
+  .nk :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]) .nk-qa-chips{margin-top:clamp(12px,2svh,20px);}
+  :is([data-nk-pin] .nk-sp-faq, .nk-sp-faq[data-pin]) .nk-qa-ans{margin-top:clamp(14px,2.4svh,24px);}
+
   /* niskie okno (1100x620, 1280x720 z paskiem cookies): ciasniejsze kafle, zeby zoom nie schodzil ponizej czytelnosci */
   @media (max-height:760px){
     .nk-sp-loy[data-pin] .nk-tile{padding:16px 18px;}
@@ -77,6 +86,7 @@
   /* rezerwa toru do pierwszego dopasowania (przed hydratacja i zanim scena jest blisko ekranu) — bez skoku przy wejsciu z kotwica */
   [data-nk-pin-n] .nk .nk-sp-loy:not([style*="--sp-h"]){padding-bottom:calc(3 * 60svh)!important;}
   [data-nk-pin-n] .nk .nk-sp-int:not([style*="--sp-h"]){padding-bottom:calc(7 * 60svh)!important;}
+  [data-nk-pin-n] .nk .nk-sp-faq:not([style*="--sp-h"]){padding-bottom:calc(6 * 60svh)!important;}
   [data-nk-pin-n] .nk-sp-loy:not([data-pin]) .nk-tile:not(:first-child){opacity:0;pointer-events:none;}
   :is([data-nk-pin-n] .nk-sp, .nk-sp[data-pin="narrow"]) .nk-sp-pin{position:sticky;top:var(--sp-top,0px);padding-bottom:clamp(40px,8vw,64px);}
   :is([data-nk-pin-n] .nk-sp, .nk-sp[data-pin="narrow"]) .nk-sp-nav{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:8px;margin-top:20px;}
@@ -119,4 +129,12 @@
   :is([data-nk-pin-n] .nk-sp-loy, .nk-sp-loy[data-pin="narrow"]) .nk-pring{width:min(150px,24svh);height:auto;margin-top:6px;}
   :is([data-nk-pin-n] .nk-sp-loy, .nk-sp-loy[data-pin="narrow"]) .nk-hexes{margin-top:10px;}
   :is([data-nk-pin-n] .nk-sp-loy, .nk-sp-loy[data-pin="narrow"]) .nk-tacts{margin-top:10px;}
+
+  /* C. FAQ: licznik nad chipami, chipy ciasniej, odpowiedz pod nimi — calosc od licznika w oknie */
+  :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-sp-count-faq{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-top:20px;}
+  :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-sp-prog i{background:rgba(14,15,18,.16);}
+  :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-sp-prog b{background:var(--ink);}
+  .nk :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-qa-chips{margin-top:12px;gap:6px;}
+  :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-qa-chip{min-height:40px;padding:8px 12px;font-size:14px;}
+  :is([data-nk-pin-n] .nk-sp-faq, .nk-sp-faq[data-pin="narrow"]) .nk-qa-ans{margin-top:14px;min-height:250px;}
 }
