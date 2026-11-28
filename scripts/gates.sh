@@ -133,7 +133,15 @@ for route in "${ROUTES[@]}"; do
     # spec 54 (PILNE 2 pkt 2): przypiete sceny z odslanianiem (#loyalty, #integrations) — krok z przewijania, scena miesci
     # sie nad paskiem cookies, wejscie kotwica na kafel konczy z odslonietym kaflem (recenzja 60 I1)
     TMO=$((TMO * 3)) run_expect '^STEPPIN PASS' "$route" "step-pin" "$LOGDIR/$slug-step-pin.log" \
-      node scripts/step-pin-check.mjs "$url" 1440x900 1280x720 1100x620 900x600 1920x1080 390x844
+      node scripts/step-pin-check.mjs "$url" 1440x900 1280x720 1100x620 900x600 1920x1080 390x844 360x740 375x667 390x540
+    # PILNE TERAZ 3 pkt 2 (doradca 28.11 13:36, Rafal 12:47): kazda sekcja z >= 2 opcjami przypieta, przewijanie zmienia krok
+    # >= (opcje - 1) razy; 390 i 1440, Chromium i WebKit (?pin=1 tylko na localhost). FAIL wypisuje sekcje bez przypiecia.
+    TMO=$((TMO * 4)) run_expect '^PINEVERY PASS' "$route" "pin-every-section" "$LOGDIR/$slug-pin-every.log" \
+      node scripts/pin-every-section.mjs "$url" 390x844 1440x900
+    for w in 390 1440; do
+      TMO=$((TMO * 4)) WK_W=$w run_expect '^PINEVERY-WK PASS' "$route" "pin-every-wk-$w" "$LOGDIR/$slug-pin-every-wk-$w.log" \
+        xvfb-run -a python3 -I scripts/pin-every-section-webkit.py "$url" "agencja/podglad/gates-wk-pes"
+    done
   fi
   # R6' p12 (spec 46): pigulka aktu .ga-prog a telefon i tekst sceny /work/genactiv, w dol i w gore (pasek aktow wjezdza)
   if [ "$route" = /work/genactiv ]; then
