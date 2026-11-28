@@ -47,6 +47,10 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
   const [near, setNear] = useState(false)
   const at = useRef(0)
   const isPin = useRef(false)
+  // recenzja 62 F3: klik skrótu → płynny skok bez podmieniania kroków po drodze (FAQ: aria-live ogłaszałby każdą odpowiedź)
+  const lock = useRef<{ i: number; until: number } | null>(null)
+  const inTrack = useRef(false) // ostatni tick: przypięta scena w trakcie toru
+  const refit = useRef(-1) // krok do odtworzenia po ponownym dopasowaniu telefonu (-1 = brak)
 
   /* r = prostokąt sekcji, seg = odcinek na krok, t0 = położenie r.top, przy którym scena się przypina (desktop 0, telefon ujemne) */
   const seg = () => {
@@ -70,12 +74,21 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
     let raf = 0
     const tick = () => {
       raf = 0
-      if (!isPin.current) return
+      if (!isPin.current || refit.current >= 0) return
+      // recenzja 62 F2: po zmianie szerokości geometria jest nieaktualna do ponownego dopasowania — nie licz kroku ze starej
+      if (isNarrow.current && segW.current.w && segW.current.w !== window.innerWidth) return
       const t = seg()
       if (!t) return
-      const pos = Math.min(n - 0.0001, Math.max(0, (t.t0 - t.r.top) / t.seg))
+      const raw = (t.t0 - t.r.top) / t.seg
+      inTrack.current = raw > 0 && raw < n
+      const pos = Math.min(n - 0.0001, Math.max(0, raw))
       const i = Math.floor(pos)
       prog.current?.style.setProperty('--f', (pos - i).toFixed(3))
+      const l = lock.current
+      if (l) {
+        if (i !== l.i && performance.now() < l.until) return
+        lock.current = null
+      }
       if (i !== at.current) {
         at.current = i
         setStep(i)
@@ -96,6 +109,9 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       on()
     }
     const fit = () => {
+      // recenzja 62 F2: krok zapamiętany PRZED nowym układem (tick z rAF zdążyłby policzyć go ze starej geometrii)
+      // (położenie z ostatniego ticku — w chwili zdarzenia resize układ strony jest już przeliczony i sekcja przesunięta)
+      if (isNarrow.current && geo.current.ph > 0 && refit.current < 0 && inTrack.current) refit.current = at.current
       setVw((v) => v + 1) // licznik: pasek cookies zmienia wysokosc sceny przy tym samym oknie
       on()
     }
@@ -125,6 +141,11 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
     mqn?.addEventListener('change', sync)
     window.addEventListener('resize', fit)
     window.addEventListener('scroll', on, { passive: true })
+    const stop = () => {
+      lock.current = null
+      on()
+    }
+    window.addEventListener('scrollend', stop)
     // pasek cookies zmienia --consent-h (wysokość sceny) bez zdarzenia resize
     // tylko gdy zmienila sie wysokosc paska — styl <html> zmienia sie tez przy przewijaniu (zmienne innych scen),
     // a kazde ponowne dopasowanie to wymuszony uklad (scroll-perf 124 ms w pierwszej wersji)
@@ -142,6 +163,7 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       window.removeEventListener('resize', fit)
       window.removeEventListener('hashchange', toHash)
       window.removeEventListener('scroll', on)
+      window.removeEventListener('scrollend', stop)
       mo.disconnect()
       io?.disconnect()
       if (raf) cancelAnimationFrame(raf)
@@ -160,6 +182,7 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       s.style.removeProperty('--sp-top')
       s.style.removeProperty('--sp-h')
     }
+    if (!pinned || !narrow) refit.current = -1
     if (!pinned) {
       el.style.zoom = ''
       return
@@ -196,6 +219,9 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
         probe.remove()
       }
       const sg = segW.current.seg
+      // recenzja 62 F2: ponowne dopasowanie (resize, obrót) w środku toru — zostań na tym samym kroku
+      const keep = refit.current
+      if (keep >= 0 && pendHash.current < 0) pendHash.current = keep
       // scena przypina się, gdy r.top sekcji = top - pad; sekcja = pad + scena + n odcinków
       geo.current = { top: top - pad, ph, seg: sg }
       s.style.setProperty('--sp-top', top + 'px')
@@ -204,11 +230,17 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       if (pendHash.current >= 0) {
         const k = pendHash.current
         pendHash.current = -1
-        requestAnimationFrame(() => {
+        const back = () => {
           const r = s.getBoundingClientRect()
           window.scrollTo({ top: Math.round(window.scrollY + r.top - (top - pad) + (k + 0.35) * sg), behavior: 'auto' })
-        })
-      }
+          refit.current = -1
+          window.dispatchEvent(new Event('scroll'))
+        }
+        // po zmianie okna sekcje powyżej (kokpit, sceny) dopasowują się w tej samej klatce i przesuwają tę sekcję —
+        // powrót na krok dopiero, gdy układ strony się ustali (dwie klatki), z prostokąta zmierzonego wtedy
+        if (refit.current >= 0) requestAnimationFrame(() => requestAnimationFrame(back))
+        else requestAnimationFrame(back)
+      } else refit.current = -1
       return
     }
     el.style.zoom = ''
@@ -225,6 +257,7 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       const t = seg()
       if (!t || !isPin.current) return false
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      lock.current = still ? null : { i, until: performance.now() + 1600 }
       window.scrollTo({ top: yOf(t, i), behavior: still ? 'auto' : 'smooth' })
       return true
     },
