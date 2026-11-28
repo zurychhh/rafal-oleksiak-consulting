@@ -38,3 +38,4 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 
 20. ~~Wydajność — preload fontów (web.dev „Best practices for fonts”)~~ (27.11 R6' p11: bramka `font-preload`). Zostaje: `size-adjust`/`ascent-override` dla krojów zapasowych (mniejszy skok przy podmianie) — web.dev „CSS size-adjust for @font-face”.
 21. ~~Wydajność — CLS od treści wstrzykiwanej po załadowaniu (web.dev „Optimize CLS”)~~ (28.11 R6' p12: przyczyna `/tool` 390 zmierzona, metoda w R6'-N12 pkt 0). Zostaje: wykonanie przez `tool-index.html` + `ship-tool`.
+22. ~~Dostępność/interakcja — CSS Scroll Snap a przewijanie skryptem (W3C CSS Scroll Snap 1)~~ (28.11 PILNE 3 resztka: cel `revealTab` = punkt przyciągania, spec 57). Zostaje: sprawdzić w WebKit, czy `scroll-padding` przy przyciąganiu działa tak samo (Safari ma własne zachowanie re-snap).

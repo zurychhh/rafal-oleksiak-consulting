@@ -1267,7 +1267,7 @@ html[data-brand-wait] .nk-hname,html[data-brand-wait] .nk-hmono,html[data-brand-
 .nk-ck-head{--ink:#F2F0EA;--ink2:#C9C6BE;--dim:#A9A69E;--paper:#0E0F12;max-width:900px;}
 .nk-ck-head .nk-h2{max-width:22ch;color:#F2F0EA;}
 .nk-ck-rowwrap{position:relative;margin-top:clamp(28px,4vw,48px);}
-.nk-ck-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:6px;margin:-6px;}
+.nk-ck-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:44px;padding:6px;margin:-6px;}
 .nk-ck-tabs::-webkit-scrollbar{display:none;}
 .nk-ck-tab{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;
   background:#1B1D21;color:#F2F0EA;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;font:inherit;font-size:15px;font-weight:600;

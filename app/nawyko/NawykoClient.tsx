@@ -2049,14 +2049,22 @@ const CK_TABS = [
   { id: 'rhythm', label: 'Pack rhythm' },
 ] as const
 
-/* aktywna zakladka widoczna w przewijanym rzedzie (bez przewijania strony) */
+/* aktywna zakladka widoczna w przewijanym rzedzie (bez przewijania strony).
+   PILNE 3 resztka (a): z prostokatow, nie z offsetLeft (offsetParent to .nk-ck-rowwrap, nie rzad), a prawa granica to lewa
+   krawedz okraglego przycisku „›” (na telefonie lezal na aktywnej zakladce). Cel = poczatek zakladki - 44 px, czyli punkt
+   przyciagania (scroll-snap-align:start + scroll-padding-left:44px w nawyko.css) — przyciaganie nie cofa juz recznego przewiniecia. */
 function revealTab(row: HTMLElement | null, i: number) {
   const tab = row?.children[i] as HTMLElement | undefined
   if (!row || !tab) return
-  const l = tab.offsetLeft - 44 // R6' q3 B: poza maska wygaszenia krawedzi
-  const r = tab.offsetLeft + tab.offsetWidth + 84 - row.clientWidth
-  if (l < row.scrollLeft) row.scrollLeft = l
-  else if (r > row.scrollLeft) row.scrollLeft = r
+  const rr = row.getBoundingClientRect()
+  const tr = tab.getBoundingClientRect()
+  const more = row.parentElement?.querySelector<HTMLElement>('.nk-ck-more')
+  const mr = more && !more.hidden ? more.getBoundingClientRect() : null
+  const limit = mr && mr.width ? mr.left - 12 : rr.right - 16
+  // recenzja 63: lewa krawedz sprawdzana tez dla zakladki 1 (powrot w gore, Home, strzalka) — przy scrollLeft 0 bez maski
+  const fits = tr.left >= rr.left + (row.scrollLeft <= 1 ? 0 : 40) - 1 && tr.right <= limit
+  if (fits) return
+  row.scrollLeft = i === 0 ? 0 : Math.max(0, tr.left - rr.left + row.scrollLeft - 44)
 }
 const rowAtEnd = (row: HTMLElement | null) => !row || row.scrollLeft + row.clientWidth >= row.scrollWidth - 2
 const rowAtStart = (row: HTMLElement | null) => !row || row.scrollLeft <= 8
