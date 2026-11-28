@@ -1845,6 +1845,7 @@ function Evidence({ brand }: { brand: string }) {
         id="integrations"
         aria-labelledby="nk-intg"
         ref={sp.sec}
+        onFocusCapture={sp.onFocusCapture}
         data-pin={sp.pinned ? (sp.narrow ? 'narrow' : '') : undefined}
       >
         <div className="nk-sp-pin" ref={sp.pin}>
