@@ -2061,7 +2061,8 @@ function revealTab(row: HTMLElement | null, i: number) {
   const more = row.parentElement?.querySelector<HTMLElement>('.nk-ck-more')
   const mr = more && !more.hidden ? more.getBoundingClientRect() : null
   const limit = mr && mr.width ? mr.left - 12 : rr.right - 16
-  const fits = (i === 0 || tr.left >= rr.left + 40) && tr.right <= limit
+  // recenzja 63: lewa krawedz sprawdzana tez dla zakladki 1 (powrot w gore, Home, strzalka) — przy scrollLeft 0 bez maski
+  const fits = tr.left >= rr.left + (row.scrollLeft <= 1 ? 0 : 40) - 1 && tr.right <= limit
   if (fits) return
   row.scrollLeft = i === 0 ? 0 : Math.max(0, tr.left - rr.left + row.scrollLeft - 44)
 }

@@ -122,17 +122,18 @@ for (const [W, H] of vps) {
       checks++; if (steps < 3) { bad(`${W}x${H} #${id}: tylko ${steps} zmian kroku przy przewijaniu`); continue }
       if (id === 'cockpit') {
         for (const dir of [1, -1]) {
-          const seq = dir === 1 ? marks.slice(1) : marks.slice(1).reverse()
+          const seq = dir === 1 ? marks.slice(1) : marks.slice(0, -1).reverse() // recenzja 63: w gore az do zakladki 1
           for (const [y] of seq) {
             await p.evaluate((y) => scrollTo(0, y), Math.round(y + 120)); await p.waitForTimeout(450)
             const o = await p.evaluate(() => {
               const row = document.querySelector('#cockpit .nk-ck-tabs'); const t = row.querySelector('[aria-selected="true"]'); const m = document.querySelector('#cockpit .nk-ck-more')
               const rr = row.getBoundingClientRect(), a = t.getBoundingClientRect()
               const mr = m && !m.hidden ? m.getBoundingClientRect() : null
-              return { i: [...row.children].indexOf(t), l: a.left - rr.left, r: rr.right - a.right, under: mr && mr.width ? a.right - mr.left : -1 }
+              return { i: [...row.children].indexOf(t), l: a.left - rr.left, r: rr.right - a.right, sl: row.scrollLeft, under: mr && mr.width ? a.right - mr.left : -1 }
             })
             checks++
             if (o.under > 0) bad(`${W}x${H} #cockpit zakladka ${o.i + 1} (${dir > 0 ? 'w dol' : 'w gore'}): ${Math.round(o.under)} px pod przyciskiem „›”`)
+            else if (o.sl > 1 && o.l < 38) bad(`${W}x${H} #cockpit zakladka ${o.i + 1} (${dir > 0 ? 'w dol' : 'w gore'}): w masce lewej krawedzi (l ${Math.round(o.l)})`)
             else if (o.l < -1 || o.r < -1) bad(`${W}x${H} #cockpit zakladka ${o.i + 1}: poza rzedem (l ${Math.round(o.l)}, r ${Math.round(o.r)})`)
           }
         }
