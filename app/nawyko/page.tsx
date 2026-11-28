@@ -97,7 +97,10 @@ const JSON_LD = {
 const CHAPTERS = NK_CHAPTERS.filter((c) => c.id !== 'ch-next').map((c) => ({ id: c.id, label: c.label }))
 
 const PIN_JS =
-  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver&&innerHeight>=600)document.documentElement.setAttribute('data-nk-pin','')}catch(e){}"
+  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver&&innerHeight>=600)document.documentElement.setAttribute('data-nk-pin','')}catch(e){}" +
+  // PILNE TERAZ 3 (recenzja 61 I2): telefon — układ przypiętych scen .nk-sp od pierwszej klatki (kafle w jednej komórce, tor
+  // z rezerwą), inaczej wejście z kotwicą (#levels) skakało po hydratacji (CLS 1,57). ?pin=1 tylko na localhost (bramka WebKit).
+  "try{var q=/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)&&/[?&]pin=1(&|$)/.test(location.search);if(matchMedia('(max-width:899.98px) and (min-height:560px) and (prefers-reduced-motion: no-preference)').matches&&(!navigator.webdriver||q))document.documentElement.setAttribute('data-nk-pin-n','')}catch(e){}"
 
 const BRAND_WAIT_JS =
   "try{var b=JSON.parse(localStorage.getItem('oc-brand-v1')||'{}');if(b&&b.name)document.documentElement.setAttribute('data-brand-wait','');setTimeout(function(){document.documentElement.removeAttribute('data-brand-wait')},3000)}catch(e){}"

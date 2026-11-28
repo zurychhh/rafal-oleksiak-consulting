@@ -69,6 +69,27 @@ for (const [W, H] of vps) {
       if (!r.c.startsWith(`${k + 1} of ${sc.n}`)) bad(`${W}x${H} #${sc.id} krok ${k}: licznik „${r.c}”`)
       if (r.over > 1) bad(`${W}x${H} #${sc.id} krok ${k}: scena wystaje o ${Math.round(r.over)} px`)
       if (sc.id === 'loyalty' && !narrow && k === sc.n - 1) { checks++; if (r.hidden) bad(`${W}x${H} #loyalty ostatni krok: ${r.hidden} kafli niewidocznych`) }
+      if (narrow) {
+        // recenzja 61: scena naprawde przyklejona (licznik przy gorze), najmniejszy tekst sceny po zoom >= 10 px,
+        // a ponowne dopasowanie w srodku toru (resize = pasek adresu w Safari) nie zmienia kroku
+        const n2 = await p.evaluate((id) => {
+          const s = document.getElementById(id); const z = s.querySelector('[data-sp-zoom]')
+          const zz = parseFloat(z.style.zoom) || 1
+          let min = 99
+          for (const e of z.querySelectorAll('*')) { if (![...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue
+            const r = e.getBoundingClientRect(); if (!r.width || +getComputedStyle(e).opacity < 0.1) continue
+            min = Math.min(min, parseFloat(getComputedStyle(e).fontSize) * zz) }
+          return { aTop: s.querySelector('[data-sp-anchor]').getBoundingClientRect().top, min }
+        }, sc.id)
+        checks += 2
+        if (n2.aTop > 30 || n2.aTop < 0) bad(`${W}x${H} #${sc.id} krok ${k}: licznik nie jest przyklejony (top ${Math.round(n2.aTop)})`)
+        if (n2.min < 10) bad(`${W}x${H} #${sc.id} krok ${k}: najmniejszy tekst ${n2.min.toFixed(1)} px < 10`)
+        if (k === 1) {
+          await p.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(700)
+          const c2 = await p.evaluate((id) => document.getElementById(id).querySelector('.nk-sp-count')?.textContent?.trim() ?? '', sc.id)
+          checks++; if (!c2.startsWith(`${k + 1} of ${sc.n}`)) bad(`${W}x${H} #${sc.id} resize w srodku toru: krok „${r.c}” → „${c2}”`)
+        }
+      }
       // telefon: kafle w jednej komorce — widoczny dokladnie jeden (biezacy)
       if (sc.id === 'loyalty' && narrow) { checks++; if (r.tiles - r.hidden !== 1) bad(`${W}x${H} #loyalty krok ${k}: widocznych kafli ${r.tiles - r.hidden}, oczekiwany 1`) }
     }

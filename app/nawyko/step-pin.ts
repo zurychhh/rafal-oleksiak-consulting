@@ -15,7 +15,7 @@ export const SP_PIN_Q = '(min-width:900px) and (min-height:600px) and (prefers-r
    `zoom` samej sceny do SP_MIN_ZOOM_N. Niżej niż 560 px — bez przypięcia, wszystko pod sobą. */
 export const SP_PIN_NARROW_Q = '(max-width:899.98px) and (min-height:560px) and (prefers-reduced-motion: no-preference)'
 const SP_MIN_ZOOM = 0.72
-const SP_MIN_ZOOM_N = 0.62
+const SP_MIN_ZOOM_N = 0.86 // recenzja 61: 0,62 dawało 7,7 px tekstu na 375×667; najmniejszy tekst 12 px × 0,86 ≈ 10,3 px
 const SP_SEG_N = 0.6 // odcinek na krok na telefonie: 60 % wysokości ekranu
 const SP_PAD_N = 10
 
@@ -38,6 +38,7 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
   // telefon: odległość licznika od góry sceny (ujemny sticky top), wysokość sceny, długość odcinka — z dopasowania
   const geo = useRef({ top: 0, ph: 0, seg: 1 })
   const isNarrow = useRef(false)
+  const segW = useRef({ w: 0, seg: 0 }) // odcinek telefonu liczony raz na szerokość (60svh), nie z innerHeight — pasek adresu w Safari zmienia innerHeight przy przewijaniu
   const pendHash = useRef(-1) // telefon: kotwica na krok czeka na dopasowanie (geometria toru znana dopiero po nim)
   const [step, setStep] = useState(0)
   const [vw, setVw] = useState(0)
@@ -91,6 +92,7 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
       isNarrow.current = nn
       setPinned(w || nn)
       setNarrow(nn)
+      if (!nn) document.documentElement.removeAttribute('data-nk-pin-n')
       on()
     }
     const fit = () => {
@@ -182,13 +184,23 @@ export function useStepPin(n: number, ids: readonly string[] = []) {
         zn.style.zoom = String(z)
       }
       const ph = box.getBoundingClientRect().height
-      const pad = box.getBoundingClientRect().top - s.getBoundingClientRect().top // odstęp sceny od góry sekcji (padding)
+      // recenzja 61 I1: odstęp sceny od góry sekcji z paddingu (stały), nie z prostokątów — w trakcie przypięcia różnica
+      // prostokątów zawiera przewiniętą odległość i każde ponowne dopasowanie (resize, pasek cookies) cofało krok do 1
+      const pad = parseFloat(getComputedStyle(s).paddingTop) || 0
       const top = -Math.round(aTop - SP_PAD_N)
-      const sg = Math.round(window.innerHeight * SP_SEG_N)
+      if (segW.current.w !== window.innerWidth || !segW.current.seg) {
+        const probe = document.createElement('div')
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:' + SP_SEG_N * 100 + 'svh;width:1px;top:0'
+        document.body.appendChild(probe)
+        segW.current = { w: window.innerWidth, seg: Math.round(probe.getBoundingClientRect().height) || Math.round(window.innerHeight * SP_SEG_N) }
+        probe.remove()
+      }
+      const sg = segW.current.seg
       // scena przypina się, gdy r.top sekcji = top - pad; sekcja = pad + scena + n odcinków
       geo.current = { top: top - pad, ph, seg: sg }
       s.style.setProperty('--sp-top', top + 'px')
       s.style.setProperty('--sp-h', Math.round(pad + ph + n * sg) + 'px')
+      requestAnimationFrame(() => window.dispatchEvent(new Event('scroll'))) // recenzja 61 I3: krok z nowej geometrii od razu
       if (pendHash.current >= 0) {
         const k = pendHash.current
         pendHash.current = -1
