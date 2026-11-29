@@ -3,6 +3,7 @@
 Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie albo w regułach → linia w `agencja/postep-uczenia.md`.
 
 ## Do przerobienia (w tej kolejności)
+- ~~B2B CRO — stan po wysłaniu formularza (Digital NSW „Confirm and wrap up”)~~ (30.11 00:38: kryterium recenzji, propozycja PILNE3-F)
 - ~~Przewijane rzędy z nakładką — `scroll-padding` a snap i `scrollIntoView` (MDN CSS Scroll Snap, CSSWG)~~ (28.11 17:38: technika dla `revealTab` kokpitu na 390)
 - ~~Zdarzenia: kolejność kroków renderowania (resize → scroll → rAF) — specyfikacja HTML / atotic~~ (28.11 PILNE 3 pkt 3: krok sceny z ticku, nie z obsługi resize)
 19. ~~Animacja do rozmiaru auto — `interpolate-size` (caniuse, Chrome Developers)~~ (28.11 R6' p13: tylko Chromium → `max-width` ze stałą granicą w pigułce `/work/genactiv`). Następne: NN/g o stronach studiów przypadków B2B (case study) pod `/work/genactiv`.
