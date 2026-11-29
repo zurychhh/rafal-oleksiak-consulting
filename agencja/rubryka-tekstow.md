@@ -30,6 +30,13 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    precyzyjnie i dawać konstruktywną radę). Bez żargonu („did not load”, „error 500”), stan po stronie strony, nie winy
    odwiedzającego; zawsze link wyjścia (np. „Home page”). Wzór: `/blog` przy awarii backendu (26.11).
 
+10. **Przycisk mówi, co się stanie po kliknięciu** (źródło: NN/g, „Get Started Stops Users”,
+   https://www.nngroup.com/articles/get-started/ — ogólna etykieta nie daje „zapachu informacji”, użytkownik nie wie,
+   co dostanie, i się waha). Etykieta przycisku i wezwania = czasownik + rzecz, którą odwiedzający dostaje
+   („Send me the analysis”, „Remove me”), nie samo „Send / Submit / Get started / Learn more”. Dodane 29.11.2026;
+   dziś na stronie ogólne „Send” stoi w obu formularzach `/nawyko` (`Enquiry.tsx`) i w archiwalnym `AuditClient.tsx` —
+   zmiana tekstu tylko w zatwierdzonej rundzie z tekstami (teksty-do-akceptacji).
+
 ## Jak to sprawdzamy (trzy warstwy, wszystkie obowiązkowe)
 - **Automat:** `node scripts/copy-voice.test.mjs` — pierwsza osoba i zakazane słowa w nagłówkach, podtytułach i przyciskach
   tras pisanych ręcznie. Czerwony = brak commita.
