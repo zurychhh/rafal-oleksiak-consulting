@@ -13,6 +13,11 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
 3. **Test bez kontekstu.** Każdy nagłówek musi być zrozumiały sam, wyrwany ze strony. Jeśli wymaga sceny obok, jest za słaby.
 4. **Konkret zamiast przymiotnika.** Liczba, dzień, czynność, rzecz na ekranie. Żadnych „seamless, powerful, effortless,
    unlock, supercharge, game-changing” i podobnych.
+   Źródło (dodane 29.11): Morkes i Nielsen, „Concise, SCANNABLE, and Objective: How to Write for the Web”, NN/g 1997
+   (https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/): tekst obiektywny
+   zamiast promocyjnego +27% użyteczności, zwięzły +58%, łatwy do przeglądania +47%, razem +124%. Dlatego zasada
+   obejmuje też tekst ciągły (akapity scen, FAQ), nie tylko nagłówki: czytelnik-kupujący oznacza przymiotnik bez
+   dowodu w akapicie jako „puste”. Stan 29.11: 0 słów z listy `BANNED` w `app/nawyko` i `app/components` (grep).
 5. **Jedna myśl.** Nagłówek do ok. 8 słów; scena do ok. 12 słów plus jedno zdanie.
 6. **Ton: rzeczowy doradca, nie sprzedawca i nie kumpel.** Bez wykrzykników, bez emoji, bez przechwałek o autorze.
 8. **Pierwsze dwa słowa niosą treść** (źródło: NN/g, H. Loranger, „Headings Are Pick-Up Lines”, 09.08.2015,
