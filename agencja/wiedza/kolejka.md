@@ -3,6 +3,7 @@
 Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie albo w regułach → linia w `agencja/postep-uczenia.md`.
 
 ## Do przerobienia (w tej kolejności)
+- ~~Copywriting — liczby cyframi (NN/g „Show Numbers as Numerals When Writing for Online Readers”)~~ (30.11 04:38: zasada 11 rubryki tekstów, propozycja PILNE3-H)
 - ~~Dostępność — tryb wysokiego kontrastu (forced colors) i `outline:none`: Ben Myers „WHCM outlines”, MDN `forced-colors`, Smashing „The Guide To Windows High Contrast Mode”~~ (30.11 02:38: reguła recenzji `outline:2px solid transparent`; propozycja PILNE3-G — `/stop` bez fokusu)
 - ~~B2B CRO — stan po wysłaniu formularza (Digital NSW „Confirm and wrap up”)~~ (30.11 00:38: kryterium recenzji, propozycja PILNE3-F)
 - ~~Przewijane rzędy z nakładką — `scroll-padding` a snap i `scrollIntoView` (MDN CSS Scroll Snap, CSSWG)~~ (28.11 17:38: technika dla `revealTab` kokpitu na 390)
