@@ -69,3 +69,4 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 - 30.11 20:48 (przebieg krótki) · WebKit + Chrome o `text-wrap: balance/pretty`: `/nawyko` bez żadnej reguły → propozycja PILNE3-M; kryterium recenzji „parytet typografii”.
 41. ~~B2B CRO — informacja o cenie: NN/g „Show Price” (https://www.nngroup.com/articles/show-price/)~~ (30.11 22:38: kryterium recenzji „czynniki wyceny przy formularzu”, propozycja PILNE3-N). Zostaje: po decyzji Rafała sprawdzić to samo na `/` i `/work/genactiv`.
 42. ~~Widoczność w odpowiedziach AI — przełącznik funkcji AI w Search Console (źródła w postępie 16.12)~~ (16.12: pkt 7 dla Rafała, wzmocnienie PILNE3-E). Stan domyślny: włączony (16.12 wieczorem, dwa źródła wtórne) — zamknięte.
+43. ~~Zgody a nagrody — EDPB, streszczenie wytycznych 05/2020 (źródło w postępie 16.12 20:46)~~ (16.12: pytania do prawnika w pkt 4). Zostaje: pełny tekst wytycznych, fragmenty o zachętach i niekorzyści (nieprzeczytane).
