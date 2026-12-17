@@ -37,13 +37,15 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    dziś na stronie ogólne „Send” stoi w obu formularzach `/nawyko` (`Enquiry.tsx`) i w archiwalnym `AuditClient.tsx` —
    zmiana tekstu tylko w zatwierdzonej rundzie z tekstami (teksty-do-akceptacji).
 
-11. **Liczby cyframi** (źródło: NN/g, „Show Numbers as Numerals When Writing for Online Readers”,
+11. **Liczby cyframi w nagrodach i danych; w nagłówkach i prozie małe liczby słownie** (zawężone 17.12.2026, R59: Google
+   developer style guide każe pisać 0–9 i początek zdania słownie, NHS dopuszcza cyfry; czytelnik-kupujący wolał słowa w nagłówkach
+   4 na 4, cyfry w nagrodach 2 na 2; ta sama nagroda ma wszędzie ten sam zapis). Pierwotna wersja (źródło: NN/g, „Show Numbers as Numerals When Writing for Online Readers”,
    https://www.nngroup.com/articles/web-writing-show-numbers-as-numerals/ — cyfry przyciągają wzrok skanującego
-   czytelnika, słowne liczebniki giną w tekście). W nagłówkach, podtytułach, nagrodach i liczbach dni piszemy cyfry
-   („24 of 30 days”, „6 answers”), także na początku zdania przez przestawienie szyku. Wyjątki: liczebnik w roli słowa,
+   czytelnika, słowne liczebniki giną w tekście). W nagrodach, progach i liczbach dni piszemy cyfry
+   („24 of 30 days”), także na początku zdania. Wyjątki: liczebnik w roli słowa,
    nie liczby („one morning”, „the same app”). Dodane 30.11.2026; dziś na `/nawyko` słownie stoją m.in. nagroda
-   „Twenty-four of thirty days…” (`NawykoClient.tsx` 33), „Four steps…”, „FAQ: six answers…”, „five short lessons” —
-   zmiana tylko w zatwierdzonej rundzie z tekstami (propozycja PILNE3-H).
+   „Twenty-four of thirty days…” (`NawykoClient.tsx` 33) i „six days of slack built in” (294) —
+   zmiana tylko w zatwierdzonej rundzie z tekstami (propozycja B2); nagłówki „Four steps…”, „FAQ: six answers…” zostają.
 
 ## Jak to sprawdzamy (trzy warstwy, wszystkie obowiązkowe)
 - **Automat:** `node scripts/copy-voice.test.mjs` — pierwsza osoba i zakazane słowa w nagłówkach, podtytułach i przyciskach
