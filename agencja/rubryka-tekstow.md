@@ -36,6 +36,13 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    („Send me the analysis”, „Remove me”), nie samo „Send / Submit / Get started / Learn more”. Dodane 29.11.2026;
    dziś na stronie ogólne „Send” stoi w obu formularzach `/nawyko` (`Enquiry.tsx`) i w archiwalnym `AuditClient.tsx` —
    zmiana tekstu tylko w zatwierdzonej rundzie z tekstami (teksty-do-akceptacji).
+   **Dotyczy też linków** (18.12.2026, R72; NN/g „Better Link Labels: 4Ss”, K. Moran, 24.03.2019: „Imagine your users might
+   read only the link label, and none of the surrounding text.”; NN/g „Learn More Links”, K. Sherwin, 13.12.2015: samodzielne
+   „Learn More” to „a serious problem for accessibility”, a gdy nagłówek obok jest linkiem, drugi link jest zbędny).
+   Etykieta linku ma sens bez otoczenia; „Read more / See how it works” tylko z dopowiedzeniem, co się zobaczy.
+   Stan 18.12 (grep po `app/`): `/blog` karta „Read more →” (`app/blog/page.tsx` l. 68, cała karta jest linkiem, więc nazwa
+   linku dla czytnika ekranu = tytuł + zajawka + data + „Read more →”), `/lab/home` „See how it works” (`HomeLab.tsx` l. 142);
+   reszta tras bez ogólnych etykiet. Bez zmiany tekstu teraz — przy najbliższej zatwierdzonej rundzie z tekstami.
 
 11. **Liczby cyframi w nagrodach i danych; w nagłówkach i prozie małe liczby słownie** (zawężone 17.12.2026, R59: Google
    developer style guide każe pisać 0–9 i początek zdania słownie, NHS dopuszcza cyfry; czytelnik-kupujący wolał słowa w nagłówkach
