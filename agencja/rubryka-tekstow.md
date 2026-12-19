@@ -43,6 +43,14 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    Stan 18.12 (grep po `app/`): `/blog` karta „Read more →” (`app/blog/page.tsx` l. 68, cała karta jest linkiem, więc nazwa
    linku dla czytnika ekranu = tytuł + zajawka + data + „Read more →”), `/lab/home` „See how it works” (`HomeLab.tsx` l. 142);
    reszta tras bez ogólnych etykiet. Bez zmiany tekstu teraz — przy najbliższej zatwierdzonej rundzie z tekstami.
+   **Karta-link** (19.12.2026, R74): gdy cała karta jest jednym `<a>`, nazwą linku dla czytnika jest CAŁY tekst karty,
+   czytany przy każdym Tab (Chrome „Build a Card”, akt. 20.10.2026, https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/card:
+   pełne owinięcie tylko bez innych elementów interaktywnych i z krótką treścią; A. Roselli, akt. 29.09.2025,
+   https://adrianroselli.com/2020/02/block-links-cards-clickable-regions-etc.html: „Perhaps the worst thing you can do for a
+   block link is to wrap everything in the `<a href>`”). Wzorzec: link tylko na nagłówku karty, obszar kliknięcia całej karty
+   przez `::after{position:absolute;inset:0}` na karcie z `position:relative`; dodatkowe „Read more” albo usunięte, albo z ukrytym
+   dopowiedzeniem (`Read more<span class="sr-only"> about …</span>`). Koszt (Roselli): tekstu karty nie da się zaznaczyć.
+   Dotyczy dziś tylko `/blog` (`app/blog/page.tsx` l. 49–69). Bez budowy teraz.
 
 11. **Liczby cyframi w nagrodach i danych; w nagłówkach i prozie małe liczby słownie** (zawężone 17.12.2026, R59: Google
    developer style guide każe pisać 0–9 i początek zdania słownie, NHS dopuszcza cyfry; czytelnik-kupujący wolał słowa w nagłówkach
