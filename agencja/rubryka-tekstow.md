@@ -24,6 +24,7 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    https://www.nngroup.com/articles/headings-pickup-lines/: „Moving the keywords to the front makes the heading more scannable”,
    „Don't count on people reading the end of sentences”). Nagłówek, wynik i porada zaczynają się od słowa, które mówi, o co chodzi
    („Too early: …”, „Day 25 of the pack”), nie od wstępu („Earlier, …”, „If you…”). Dwa przeciwne stany — dwie symetryczne etykiety.
+   Pytanie jako nagłówek („What is…”) też łamie zasadę: najpierw słowo z treścią (NN/g, layer-cake, 04.08.2019: „Information-bearing words give people the main point of the subheading right away”). Stan 21.12 (kod): `/calculator` H1 i H2 niezgodne; `/` zgodne z wyjątkiem H1 będącego decyzją Rafała.
 7. **Prawda.** Nic, czego produkt dziś nie robi; nic o zdrowiu poza zatwierdzonymi oświadczeniami; żadnych liczb bez źródła.
 9. **Stan awarii = co się stało + jedno działanie + wyjście** (źródło: NN/g, „Error-Message Guidelines”,
    https://www.nngroup.com/articles/error-message-guidelines/ — komunikat ma być czytelny dla człowieka, opisywać problem
