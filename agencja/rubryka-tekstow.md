@@ -61,6 +61,10 @@ czytał tekstów oczami kupującego. Ta rubryka to naprawia. Niespełniony punkt
    nie liczby („one morning”, „the same app”). Dodane 30.11.2026; dziś na `/nawyko` słownie stoją m.in. nagroda
    „Twenty-four of thirty days…” (`NawykoClient.tsx` 33) i „six days of slack built in” (294) —
    zmiana tylko w zatwierdzonej rundzie z tekstami (propozycja B2); nagłówki „Four steps…”, „FAQ: six answers…” zostają.
+   **11a (20.12.2026, R85; źródło: ONS Service manual „Writing numbers”, https://service-manual.ons.gov.uk/content/numbers/writing-numbers):**
+   dwie liczby w jednej frazie mają ten sam zapis, a o zapisie decyduje większa („6th out of 12”, u nas „2 of 3”, nie „two of 3”);
+   zakres zawsze przez „to”, nigdy łącznikiem ani półpauzą w prozie dla klienta („9 to 12”). Pomiar 20.12 04:44 na `/nawyko`: zgodne
+   (jedyne pary to etykiety ekranu „1 of 3”/„2 of 3”, `NawykoClient.tsx` 3175; zero zakresów z łącznikiem w tekstach).
 
 ## Jak to sprawdzamy (trzy warstwy, wszystkie obowiązkowe)
 - **Automat:** `node scripts/copy-voice.test.mjs` — pierwsza osoba i zakazane słowa w nagłówkach, podtytułach i przyciskach
