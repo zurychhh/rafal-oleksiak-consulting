@@ -208,3 +208,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 20:44 (przebieg krótki, brak zatwierdzonej pracy) · pkt 95: tytuły (caniuse, Apple Safari 26, WebKit) bez treści; pomiar w `nawyko.css`: `animation-timeline` tylko za `@supports` i reduced-motion, stan domyślny widoczny → starsze iOS widzą treść statycznie, zgodne → R105.
 
 - 21.12 22:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 96: tytuły caniuse bez danych; pomiar w `nawyko.css`: `@supports` sprawdza tylko `animation-timeline`, blok zależy też od `animation-range` → strażnik ma obejmować obie → R106.
+
+- 22.12 00:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 97: tytuły LinkedIn Help bez treści; pomiar: wspólny `og.png` 2400×1260 na `/`, `/nawyko`, `/calculator`, bez `width/height/alt`, `/work/genactiv` dziedziczy z layoutu → B9 uzupełnione → R107.
