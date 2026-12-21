@@ -206,3 +206,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 18:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 94: tytuły (web.dev, WebAIM, PowerMapper) bez treści; pomiar w `DcPage.tsx`: ukryte warianty `display:none`, jeden H1 dla czytnika na każdej szerokości → A11 bez argumentu dostępności → R104.
 
 - 21.12 20:44 (przebieg krótki, brak zatwierdzonej pracy) · pkt 95: tytuły (caniuse, Apple Safari 26, WebKit) bez treści; pomiar w `nawyko.css`: `animation-timeline` tylko za `@supports` i reduced-motion, stan domyślny widoczny → starsze iOS widzą treść statycznie, zgodne → R105.
+
+- 21.12 22:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 96: tytuły caniuse bez danych; pomiar w `nawyko.css`: `@supports` sprawdza tylko `animation-timeline`, blok zależy też od `animation-range` → strażnik ma obejmować obie → R106.
