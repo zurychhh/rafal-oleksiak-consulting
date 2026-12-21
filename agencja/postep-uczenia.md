@@ -196,3 +196,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 08:40 (przebieg krótki, brak zatwierdzonej pracy) · pierwszy przebieg pod P75 (bez WebFetch): web.dev/Chrome o formularzach rejestracji — treść nie sprawdzona; pomiar: 3 pola e-mail na `/` bez `autocomplete="email"`, pozostałe trasy zgodne → reguła R99 (jak się uczyć, gdy wyszukiwarka daje same tytuły).
 
 - 21.12 10:42 (przebieg krótki, brak zatwierdzonej pracy) · pkt 90: wyniki o `autocomplete` w Safari bez treści; pomiar: na `/` zero atrybutów `autocomplete`, formularze wielopolowe (scenariusz z wątku Apple nie dotyczy), powtórzony `id="enquiry-2"` w eksporcie do sprawdzenia w DOM → R100.
+
+- 21.12 12:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 91: wyniki o powtórzonych `id` bez treści; pomiar na buildzie: `/` po hydratacji bez powtórzeń, w HTML z serwera 8× `enquiry-2` (ten sam źródłowy problem co A11) → R101 (mierzyć HTML i DOM osobno).
