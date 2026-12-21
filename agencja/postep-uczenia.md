@@ -192,3 +192,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 04:46 (przebieg krótki, brak zatwierdzonej pracy) · W3C WAI „Headings” nie sprawdzone (zgoda bez odpowiedzi); pomiar na NN/g layer-cake (04.08.2019): `/work/genactiv` 10 z 11 nagłówków zgodnych z zasadą 8, niezgodny „See it with your brand: pick a colour.”; hierarchia H1/H2 bez przeskoków → R97.
 
 - 21.12 06:47 (przebieg krótki, brak zatwierdzonej pracy) · web.dev „Sign-up form best practices” nie sprawdzone (prośba o zgodę mimo stałej zgody P74, nie ponawiane) → bez nowego pomiaru, reguła R98 (kiedy zgłosić Rafałowi niedziałającą listę zgód).
+
+- 21.12 08:45 (przebieg krótki, brak zatwierdzonej pracy) · pierwszy przebieg pod P75 (bez WebFetch): web.dev/Chrome o formularzach rejestracji — treść nie sprawdzona; pomiar: 3 pola e-mail na `/` bez `autocomplete="email"`, pozostałe trasy zgodne → reguła R99 (jak się uczyć, gdy wyszukiwarka daje same tytuły).
