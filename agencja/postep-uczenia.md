@@ -202,3 +202,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 14:41 (przebieg krótki, brak zatwierdzonej pracy) · pkt 92: tytuły (Vercel, DEV, SEL) mówią, że roboty AI nie wykonują JS, treść nie sprawdzona; pomiar: `/` ma pełną treść, tytuł, opis i JSON-LD w HTML z serwera, ryzyko to 7× H1 z wariantów (A11) → R102.
 
 - 21.12 16:42 (przebieg krótki, brak zatwierdzonej pracy) · pkt 93: tytuły (SEL, SE Roundtable) — wiele H1 nie szkodzi pozycji w Google; A11 uzasadnione limitem 2 MB, H1 przeniesione do argumentu dostępności → R103.
+
+- 21.12 18:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 94: tytuły (web.dev, WebAIM, PowerMapper) bez treści; pomiar w `DcPage.tsx`: ukryte warianty `display:none`, jeden H1 dla czytnika na każdej szerokości → A11 bez argumentu dostępności → R104.
