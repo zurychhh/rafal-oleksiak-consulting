@@ -194,3 +194,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 21.12 06:47 (przebieg krótki, brak zatwierdzonej pracy) · web.dev „Sign-up form best practices” nie sprawdzone (prośba o zgodę mimo stałej zgody P74, nie ponawiane) → bez nowego pomiaru, reguła R98 (kiedy zgłosić Rafałowi niedziałającą listę zgód).
 
 - 21.12 08:40 (przebieg krótki, brak zatwierdzonej pracy) · pierwszy przebieg pod P75 (bez WebFetch): web.dev/Chrome o formularzach rejestracji — treść nie sprawdzona; pomiar: 3 pola e-mail na `/` bez `autocomplete="email"`, pozostałe trasy zgodne → reguła R99 (jak się uczyć, gdy wyszukiwarka daje same tytuły).
+
+- 21.12 10:42 (przebieg krótki, brak zatwierdzonej pracy) · pkt 90: wyniki o `autocomplete` w Safari bez treści; pomiar: na `/` zero atrybutów `autocomplete`, formularze wielopolowe (scenariusz z wątku Apple nie dotyczy), powtórzony `id="enquiry-2"` w eksporcie do sprawdzenia w DOM → R100.
