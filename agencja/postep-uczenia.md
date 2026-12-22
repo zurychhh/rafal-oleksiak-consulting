@@ -214,3 +214,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 22.12 02:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 98: tytuły Yoast/Judis/AFB bez treści, sugerują sporną wartość `og:image:alt`; pomiar: 9× `/og.png` bez `alt` → B9: alt opcjonalny, nie bramka → R108.
 
 - 22.12 04:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 99: tytuły Meta/LinkedIn/HubSpot bez treści; pomiar: `og.png` 72 808 B, 2400×1260 → rozmiar nie jest ryzykiem, B9 z ostrożnym progiem ~300 KB → R109.
+
+- 22.12 06:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 100: tytuły ClickZ/CMI/Articulate bez treści; spis CTA `/nawyko` z kodu: 6 tekstów rozkazujących, „Send” w formularzach jako jedyny bez obiektu → kandydat do pakietu tekstów → R110.
