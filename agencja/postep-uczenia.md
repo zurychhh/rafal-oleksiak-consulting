@@ -218,3 +218,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 22.12 06:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 100: tytuły ClickZ/CMI/Articulate bez treści; spis CTA `/nawyko` z kodu: 6 tekstów rozkazujących, „Send” w formularzach jako jedyny bez obiektu → kandydat do pakietu tekstów → R110.
 
 - 22.12 08:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 101: tytuły UX Movement/HubSpot/PowerMapper bez treści; spis przycisków wysyłki: wszystkie 4 formularze sprzedażowe kończą się gołym „Send”, jeden wspólny komponent `Enquiry.tsx` obsługuje 3 trasy → R111.
+
+- 22.12 10:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 102: tytuły Roselli/Adobe/Go Make Things bez treści; porównanie stanu wysyłki: `Enquiry.tsx` „Sending…” bez `aria-busy` vs `LeadBridge.tsx` `aria-busy` bez napisu, oba `disabled` z fokusem → dopisek do A2 → R112.
