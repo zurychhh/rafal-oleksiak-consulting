@@ -212,3 +212,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 22.12 00:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 97: tytuły LinkedIn Help bez treści; pomiar: wspólny `og.png` 2400×1260 na `/`, `/nawyko`, `/calculator`, bez `width/height/alt`, `/work/genactiv` dziedziczy z layoutu → B9 uzupełnione → R107.
 
 - 22.12 02:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 98: tytuły Yoast/Judis/AFB bez treści, sugerują sporną wartość `og:image:alt`; pomiar: 9× `/og.png` bez `alt` → B9: alt opcjonalny, nie bramka → R108.
+
+- 22.12 04:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 99: tytuły Meta/LinkedIn/HubSpot bez treści; pomiar: `og.png` 72 808 B, 2400×1260 → rozmiar nie jest ryzykiem, B9 z ostrożnym progiem ~300 KB → R109.
