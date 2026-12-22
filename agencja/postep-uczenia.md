@@ -222,3 +222,4 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 22.12 10:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 102: tytuły Roselli/Adobe/Go Make Things bez treści; porównanie stanu wysyłki: `Enquiry.tsx` „Sending…” bez `aria-busy` vs `LeadBridge.tsx` `aria-busy` bez napisu, oba `disabled` z fokusem → dopisek do A2 → R112.
 
 - 22.12 12:50 (przebieg krótki, brak zatwierdzonej pracy) · pkt 103: pomiar Chromium na buildzie — fokus spada na `BODY` w trakcie wysyłki na `/` i `/nawyko`, po błędzie `/` zostaje na `BODY`; tytuły MDN/Roselli/WebAIM bez treści → A2 z pomiarem i wariantem `aria-disabled` → R113.
+- 22.12 14:55 (przebieg krótki, brak zatwierdzonej pracy) · pkt 104: WebKit 2.52.6 — `/nawyko` zgodne z Chromium (fokus `BODY` → komunikat po błędzie), `/` nie zmierzone (wysyłka nie odpaliła); tytuły WebKit Bugzilla/Soueidan o aria-live bez treści → dopisek A2 → R114.
