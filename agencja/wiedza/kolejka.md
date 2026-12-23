@@ -146,4 +146,5 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 117. ~~Wydajność — rozmiar JS `/work/genactiv` vs `/nawyko`~~ (23.12 16:37: 486,5 vs 560,9 KB rozpakowane, pomiar w przeglądarce, bo build Next 16 nie podaje rozmiaru → R127).
 118. ~~Wydajność — rozmiar JS `/` i `/calculator`~~ (23.12 18:37: `/` 663,8 KB (206,7 z `/dc/`), `/calculator` 552,9 KB, `/nawyko` i `/work/genactiv` bez zmian; tytuły web.dev/HTTP Archive bez treści → R128).
 119. ~~Wydajność — pokrycie `/dc/*.js` na `/`~~ (23.12 20:37: 206,8 KB → ok. 90 KB wykonane przed interakcją; reszta to głównie ReactDOM UMD, poza naszym wpływem; tytuły Chrome bez treści → R129).
-120. Wydajność — pomiar NAJPIERW: pokrycie JS NASZEGO kodu (chunki Next `/_next/static/chunks/*` bez frameworka) na `/nawyko` przed pierwszą interakcją, skrypt `agencja/narzedzia/js-pokrycie-dc.js` z filtrem; wynik tylko jako propozycja.
+120. ~~Wydajność — pokrycie JS naszego kodu na `/nawyko`~~ (23.12 22:37: nasz kod 128,9 KB → 92,4 KB wykonane (72%), framework 431,8 → ok. 139 KB; do odłożenia ≤ 36 KB, nic do zmiany → R130).
+121. Dostępność — pomiar NAJPIERW: `prefers-reduced-motion` na `/work/genactiv` — spis z kodu, które animacje mają zapas `@media (prefers-reduced-motion: reduce)`, potem zrzut Chromium z emulacją `reducedMotion: 'reduce'`; WebSearch: WCAG 2.3.3 „Animation from Interactions”.
