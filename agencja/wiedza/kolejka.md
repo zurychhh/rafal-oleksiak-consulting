@@ -143,4 +143,5 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 114. ~~Copywriting/B2B CRO — spis H2 na `/nawyko`~~ (23.12 10:37: 17 H2, 16 nazywa korzyść/mechanikę, 1 opisowy → B14; tytuły bez treści → R124).
 115. ~~Dostępność — kolejność nagłówków na `/nawyko` i `/work/genactiv`~~ (23.12 12:37: brak przeskoków w obu, spis z kodu; tytuły WCAG bez treści → R125).
 116. ~~B2B CRO — liczba pól formularza `/nawyko`~~ (23.12 14:37: 2 pola + zgoda w obu formularzach, minimum; tytuły bez treści → R126). Spis `h1–h4` z DOM w skrypcie zrzutów zostaje do najbliższej zatwierdzonej pracy (R125).
-117. Wydajność — pomiar NAJPIERW: rozmiar JS pierwszego ładowania `/work/genactiv` z `npm run build` vs. `/nawyko` (bez zmian w kodzie; WebSearch tylko jako trop).
+117. ~~Wydajność — rozmiar JS `/work/genactiv` vs `/nawyko`~~ (23.12 16:37: 486,5 vs 560,9 KB rozpakowane, pomiar w przeglądarce, bo build Next 16 nie podaje rozmiaru → R127).
+118. Wydajność — pomiar NAJPIERW: rozmiar JS `/` i `/calculator` tym samym skryptem (`agencja/narzedzia/js-pierwsze-ladowanie.js`), uzupełnienie linii bazowej.
