@@ -141,4 +141,5 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 112. ~~Wydajność — koszt dekodowania dużych obrazów na iPhonie; pomiar NAJPIERW: spis `<img>` na `/nawyko`~~ (23.12 06:37: zero obrazków rastrowych w treści, 5× `<svg>` + 2× `<canvas>`; tytuły ApexCharts/Cloud Four/Felt bez treści → temat nie dotyczy, R122).
 113. ~~Wydajność/dostępność — spis obrazków rastrowych na `/` i `/work/genactiv`~~ (23.12 08:37: zero obrazków na obu trasach; jedyny raster w kodzie to `logo` JSON-LD = portret; tytuły Google/SEL bez treści → B13, R123).
 114. ~~Copywriting/B2B CRO — spis H2 na `/nawyko`~~ (23.12 10:37: 17 H2, 16 nazywa korzyść/mechanikę, 1 opisowy → B14; tytuły bez treści → R124).
-115. Dostępność — kolejność nagłówków (H1→H2→H3 bez przeskoków) na `/nawyko` i `/work/genactiv` parserem wieloliniowym (R124); WebSearch: WCAG heading levels (same tytuły jako trop). Pomiar NAJPIERW.
+115. ~~Dostępność — kolejność nagłówków na `/nawyko` i `/work/genactiv`~~ (23.12 12:37: brak przeskoków w obu, spis z kodu; tytuły WCAG bez treści → R125).
+116. Bramka — dodać spis `h1–h4` z gotowego DOM do skryptu zrzutów Playwright przy najbliższej zatwierdzonej pracy (R125); do tego czasu: B2B CRO — liczba pól formularza `/nawyko` vs. zalecenia (WebSearch, same tytuły jako trop). Pomiar NAJPIERW.
