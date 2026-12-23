@@ -144,4 +144,5 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 115. ~~Dostępność — kolejność nagłówków na `/nawyko` i `/work/genactiv`~~ (23.12 12:37: brak przeskoków w obu, spis z kodu; tytuły WCAG bez treści → R125).
 116. ~~B2B CRO — liczba pól formularza `/nawyko`~~ (23.12 14:37: 2 pola + zgoda w obu formularzach, minimum; tytuły bez treści → R126). Spis `h1–h4` z DOM w skrypcie zrzutów zostaje do najbliższej zatwierdzonej pracy (R125).
 117. ~~Wydajność — rozmiar JS `/work/genactiv` vs `/nawyko`~~ (23.12 16:37: 486,5 vs 560,9 KB rozpakowane, pomiar w przeglądarce, bo build Next 16 nie podaje rozmiaru → R127).
-118. Wydajność — pomiar NAJPIERW: rozmiar JS `/` i `/calculator` tym samym skryptem (`agencja/narzedzia/js-pierwsze-ladowanie.js`), uzupełnienie linii bazowej.
+118. ~~Wydajność — rozmiar JS `/` i `/calculator`~~ (23.12 18:37: `/` 663,8 KB (206,7 z `/dc/`), `/calculator` 552,9 KB, `/nawyko` i `/work/genactiv` bez zmian; tytuły web.dev/HTTP Archive bez treści → R128).
+119. Wydajność — pomiar NAJPIERW: które z 206,7 KB `/dc/*.js` na `/` wykonuje się przed pierwszą interakcją (Coverage w Playwright Chromium, localhost); wynik tylko jako propozycja, bez zmian w szablonie.
