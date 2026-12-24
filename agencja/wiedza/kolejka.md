@@ -148,4 +148,5 @@ Każda porcja: źródło (link + data) → jedna konkretna zmiana na stronie alb
 119. ~~Wydajność — pokrycie `/dc/*.js` na `/`~~ (23.12 20:37: 206,8 KB → ok. 90 KB wykonane przed interakcją; reszta to głównie ReactDOM UMD, poza naszym wpływem; tytuły Chrome bez treści → R129).
 120. ~~Wydajność — pokrycie JS naszego kodu na `/nawyko`~~ (23.12 22:37: nasz kod 128,9 KB → 92,4 KB wykonane (72%), framework 431,8 → ok. 139 KB; do odłożenia ≤ 36 KB, nic do zmiany → R130).
 121. ~~Dostępność — reduced motion na `/work/genactiv`~~ (24.12 00:37: wszystkie 14 animacji/przejść CSS z zapasem, scena i samozdrapka wyłączone w JS, 0 działających animacji w Chromium 390/1440; luka: brak nasłuchu `change` (AAA) → R131).
-122. Dostępność — pomiar NAJPIERW: ten sam spis reduced motion (CSS + ścieżki rAF/canvas + `getAnimations()`) na `/nawyko`; WebSearch: technika W3C C39 (`prefers-reduced-motion`).
+122. ~~Dostępność — reduced motion na `/nawyko`~~ (24.12 02:37: globalna reguła `.nk *` pod `reduce` + zapasy, JS sprawdza `reduce`; Chromium 390/1440: 0 animacji przy `reduce`, kontrola `no-preference` 32; tytuły W3C C39/SCR40 bez treści → R132).
+123. Dostępność — pomiar NAJPIERW: reduced motion na `/` (szablon `/dc/`) i `/calculator`, z kontrolą pozytywną `no-preference` (R132); WebSearch: SCR40 (wykrywanie `prefers-reduced-motion` w skrypcie).
