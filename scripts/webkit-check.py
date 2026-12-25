@@ -10,6 +10,10 @@
 #   never show the pinned scene here. With WK_SCENE=1 the script hides navigator.webdriver, leaves via client-side navigation
 #   (WK_AWAY, default /privacy) and comes back, so the scene mounts in scroll mode; then it screenshots the pinned track
 #   (.ga-track or .nk-scene.is-scroll — .nk-track is the 30-day slider, not the scene; fixed 24.11 R4p6) every 8% of its scroll length. Same fail rule. (24.11.2026, spec 15 B)
+# Keyboard note (25.12.2026, R149): default Safari (without "Press Tab to highlight each item") likely moves Tab only between
+#   text fields and lists, skipping links AND buttons (search-result title: Atlassian JRACLOUD-84700 "Tab key does not focus on
+#   new Atlaskit button by default in Safari"; content not read). Browser trait, not a page bug: WebKitGTK here tabs through
+#   everything, so keyboard gates measure the strict superset. Full keyboard check in Safari = with that option on.
 import os, sys, time
 from selenium import webdriver
 from selenium.webdriver.webkitgtk.options import Options
