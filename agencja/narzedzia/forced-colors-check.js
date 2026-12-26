@@ -1,3 +1,4 @@
+// pkt 146: przewijanie do stanu, ktory powstaje po przewinieciu
 // pkt 143: stany wybrania i fokus /nawyko w trybie forced-colors (Chromium emulacja)
 // uzycie: node agencja/narzedzia/forced-colors-check.js http://localhost:3123/nawyko outdir ['sel1||sel2']  (pkt 145: lista selektorow z argumentu)
 const { chromium } = require(process.env.PW || 'playwright');
@@ -12,6 +13,8 @@ const SEL = list ? list.split('||') : ['.nk-ck-tab[aria-selected="true"]', '.nk-
     const mq = await p.evaluate(() => matchMedia('(forced-colors: active)').matches);
     for (const s of SEL) {
       const loc = p.locator(s).first();
+      // pkt 146: stan powstaje po przewinieciu — przewijaj co 0,7 ekranu, az selektor sie pojawi
+      if (!(await loc.count())) { await p.evaluate(() => scrollTo(0, 0)); for (let i = 0; i < 80 && !(await loc.count()); i++) { const end = await p.evaluate(() => { scrollBy(0, innerHeight * 0.7); return innerHeight + scrollY >= document.documentElement.scrollHeight - 2; }); await p.waitForTimeout(250); if (end) break; } }
       if (!(await loc.count())) { console.log(w, fc, s, 'BRAK'); continue; }
       await loc.scrollIntoViewIfNeeded().catch(()=>{});
       // porownanie z niewybranym rodzenstwem
