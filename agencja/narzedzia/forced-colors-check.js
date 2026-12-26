@@ -1,8 +1,8 @@
 // pkt 143: stany wybrania i fokus /nawyko w trybie forced-colors (Chromium emulacja)
-// uzycie: node agencja/narzedzia/forced-colors-check.js http://localhost:3123/nawyko outdir
+// uzycie: node agencja/narzedzia/forced-colors-check.js http://localhost:3123/nawyko outdir ['sel1||sel2']  (pkt 145: lista selektorow z argumentu)
 const { chromium } = require(process.env.PW || 'playwright');
-const [url, out] = process.argv.slice(2);
-const SEL = ['.nk-ck-tab[aria-selected="true"]', '.nk-sw[aria-pressed="true"]', '.nk-htabs .is-on', '.nk-fz-dots .is-on, .nk-fz-dots [aria-current]'];
+const [url, out, list] = process.argv.slice(2);
+const SEL = list ? list.split('||') : ['.nk-ck-tab[aria-selected="true"]', '.nk-sw[aria-pressed="true"]', '.nk-htabs .is-on', '.nk-fz-dots .is-on, .nk-fz-dots [aria-current]'];
 (async () => {
   const b = await chromium.launch();
   for (const w of [390, 1440]) for (const fc of ['none', 'active']) {
@@ -17,7 +17,7 @@ const SEL = ['.nk-ck-tab[aria-selected="true"]', '.nk-sw[aria-pressed="true"]', 
       // porownanie z niewybranym rodzenstwem
       const r = await loc.evaluate(el => {
         const sib = [...el.parentElement.children].find(x => x !== el && x.tagName === el.tagName);
-        const g = e => { const c = getComputedStyle(e); return { bg: c.backgroundColor, fg: c.color, bs: c.boxShadow, ol: c.outlineStyle + ' ' + c.outlineWidth, bd: c.borderTopStyle + ' ' + c.borderTopWidth + ' ' + c.borderTopColor, fca: c.forcedColorAdjust }; };
+        const g = e => { const c = getComputedStyle(e); const sp = e.matches('label,input') ? (e.querySelector('span')||e.nextElementSibling) : null; const cs = sp ? getComputedStyle(sp) : null; return { bg: c.backgroundColor, fg: c.color, bs: c.boxShadow, ol: c.outlineStyle + ' ' + c.outlineWidth, bd: c.borderTopStyle + ' ' + c.borderTopWidth + ' ' + c.borderTopColor, fca: c.forcedColorAdjust, spanBg: cs ? cs.backgroundColor : null, spanBs: cs ? cs.boxShadow : null }; };
         const a = g(el), z = sib ? g(sib) : null;
         const diff = z ? Object.keys(a).filter(k => a[k] !== z[k]) : null;
         return { sel: a, sib: z, diff };
