@@ -41,3 +41,12 @@ Chromium, emulacja `forcedColors:'active'` (potwierdzona `matchMedia`), strona s
 ## Zakres ważności (27.12.2026 04:37, pkt 151)
 
 Wynik pkt 150 zmierzony **tylko w Chromium** (emulacja). Firefox: **nie sprawdzone** — przeglądarki nie ma w środowisku, pobieranie zablokowane. Warunek bramki dla wsadu B17+B18 po zgodzie: w opisie kawałka napisać „sprawdzone w Chromium”; jeśli dostępny drugi silnik z trybem kontrastu, zmierzyć te same pary „wł./wył.” przed commitem, a przy innym wyniku dodać `forced-color-adjust:none` do reguł z `Highlight` (R161). Źródła (WebSearch, same tytuły): https://firefox-source-docs.mozilla.org/accessible/HCMMediaQueries.html · https://firefox-source-docs.mozilla.org/accessible/HCMCSSChecklist.html
+
+## Zależność od pkt 150 i warianty zapasowe (27.12.2026 06:37, pkt 152, bez buildu)
+
+Które wiersze opierają się WYŁĄCZNIE na wyniku pkt 150 (kolor systemowy podany wprost przetrwa bez `forced-color-adjust:none`; zmierzone tylko w Chromium):
+- **Tło `Highlight` (zależne):** 1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 17, 18 — 12 wierszy. Wariant zapasowy (gdy drugi silnik nadpisze `Highlight`): dopisać `forced-color-adjust:none` TYLKO na elemencie stanu i wtedy ustawić wprost także tekst i ramkę (`color:HighlightText; border-color:Highlight`), bo `none` wyłącza dostosowanie całego elementu z tekstem w środku. Dla kropek/torów/gałek (3, 10, 11, 17, 18) `none` jest bezpieczne — brak tekstu.
+- **Ramka `Highlight`/`Canvas` (zależne w ten sam sposób):** 2, 14, 15. Wariant zapasowy NIE przez `none` (to linki i zakładki z tekstem), tylko sygnał niezależny od koloru: bieżący `border-bottom-width:3px` + `text-decoration:underline`, niewybrane `border-bottom-width:0`. Zalecenie: użyć tego wariantu od razu — działa w każdym silniku, więc zależność od pkt 150 znika.
+- **Niezależne:** 9, 13 (rozróżnia grubość/styl ramki), 16 (już ma `none`, bo próbka MA pokazać kolor autorski), 19 (usunięcie martwego CSS).
+
+Wniosek dla wsadu B17+B18: tam, gdzie stan da się nieść kształtem (grubość ramki, podkreślenie, wypełnienie vs obrys), wybieramy kształt — wtedy wynik w drugim silniku nie zmienia kodu. Kolor `Highlight` zostaje jako dodatek. Źródła (WebSearch, same tytuły): Firefox „HCM CSS Self-Check Guide” https://firefox-source-docs.mozilla.org/accessible/HCMCSSChecklist.html · Firefox „Colors and High Contrast Mode” https://firefox-source-docs.mozilla.org/accessible/ColorsAndHighContrastMode.html · Adrian Roselli „WHCM and System Colors” https://adrianroselli.com/2021/02/whcm-and-system-colors.html
