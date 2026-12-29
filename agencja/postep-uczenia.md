@@ -303,3 +303,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 29.12 04:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 175 (widoczność w AI): `robots`/canonical/sitemap spójne, `/privacy` indeksowalna z layoutu — słusznie (SE Roundtable) → bez propozycji; R186: R185 powtórzona → reguła „najpierw layout, potem trasa”; nowy pkt 176 (dostępność, komunikat sukcesu `/stop`).
 
 - 29.12 06:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 176 (dostępność): `/stop` po udanym wypisie bez `role="status"` i fokusu, formularz zostaje → B36 (WCAG 4.1.3, W3C); R187: trzecie odstępstwo trasy od gotowego wzorca → reguła przeglądu przekrojowego grepem + punkt w rubryce recenzenta; nowy pkt 177 (scrollytelling, sticky na `/` bez zapasu po wysokości).
+
+- 29.12 08:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 177 (scrollytelling): przypięta scena `/` włączana tylko po szerokości, `100vh`+`overflow:hidden`, bez zapasu po wysokości → B37 (W3C C34); R188: czwarte odstępstwo od wzorca → reguła R187 rozszerzona na `position:sticky` + `short-viewport-check` na każdej trasie z przypięciem; nowy pkt 178 (CRO, `autocomplete="email"` na `/`).
