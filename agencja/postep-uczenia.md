@@ -297,3 +297,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 28.12 22:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 172 (CRO): formularze `/nawyko` mają równą liczbę pól (2 + zgoda) ✔, ale stan „wysłane” finału gubi „within 24 hours” i mówi w 1. osobie → propozycja B34; reguła-kandydat R183 (jedna stała obietnicy odpowiedzi + zrzut stanu „wysłane” w bramce); nowy pkt 173 (copywriting, potwierdzenia i błędy formularzy).
 
 - 29.12 00:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 173 (copywriting): potwierdzenia i błędy formularzy — strona główna zgodna z obietnicą 24 h ✔, `/tool` gubi obietnicę po wysyłce, `/stop` odsyła do innego adresu → propozycja B35; R184 (reguła z R183: obietnica i adres jako stałe + grep w bramce); nowy pkt 174 (wydajność, JS na stronach bez interakcji).
+
+- 29.12 02:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 174 (wydajność): `/stop` i `/privacy` już serwerowe (jedna wyspa `StopClient`), JS tras = wspólny layout → bez propozycji; R185 (sprawdzić założenie punktu `grep`-em przed dopisaniem do kolejki); nowy pkt 175 (AI, `robots` na `/privacy`).
