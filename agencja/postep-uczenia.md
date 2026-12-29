@@ -313,3 +313,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 29.12 14:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 180 (wydajność): 12× `will-change` uzasadnione; znalezione globalne `section{transform:translateZ(0)}` (warstwa na każdej sekcji `/`, `/calculator`, `/tools`) → B40 (usunąć tylko z pomiarem przed/po); R191: inwentarz mechanizmu po wszystkich jego zapisach + reguły z layoutu najpierw (drugi raz po R186 → reguła stała); nowy pkt 181 (AI, `dateModified` vs sitemap).
 
 - 29.12 16:41 (przebieg krótki, brak zatwierdzonej pracy) · pkt 181 (AI): `dateModified` tylko na blogu i zgodny z mapą strony ✔; trasy stałe = znany B5 (dopisek: wpis bez `updated_at` → `published_at`); R192: kontrola historii po wszystkich synonimach mechanizmu (drugi raz po R191 → reguła stała); nowy pkt 182 (dostępność, `aria-valuetext` w kokpicie `/nawyko`).
+
+- 29.12 18:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 182 (dostępność): 5 suwaków kokpitu `/nawyko` bez `aria-valuetext` i z wartością w etykiecie → B41 (z bramką grepem); R193: wzorzec dostępności powtórzony w ≥ 3 komponentach = test w bramce treści; nowy pkt 183 (scroll-snap).
