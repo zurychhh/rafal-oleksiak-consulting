@@ -301,3 +301,5 @@ Jedna linia na przebieg: data · czego się nauczyliśmy (źródło) · co konkr
 - 29.12 02:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 174 (wydajność): `/stop` i `/privacy` już serwerowe (jedna wyspa `StopClient`), JS tras = wspólny layout → bez propozycji; R185 (sprawdzić założenie punktu `grep`-em przed dopisaniem do kolejki); nowy pkt 175 (AI, `robots` na `/privacy`).
 
 - 29.12 04:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 175 (widoczność w AI): `robots`/canonical/sitemap spójne, `/privacy` indeksowalna z layoutu — słusznie (SE Roundtable) → bez propozycji; R186: R185 powtórzona → reguła „najpierw layout, potem trasa”; nowy pkt 176 (dostępność, komunikat sukcesu `/stop`).
+
+- 29.12 06:45 (przebieg krótki, brak zatwierdzonej pracy) · pkt 176 (dostępność): `/stop` po udanym wypisie bez `role="status"` i fokusu, formularz zostaje → B36 (WCAG 4.1.3, W3C); R187: trzecie odstępstwo trasy od gotowego wzorca → reguła przeglądu przekrojowego grepem + punkt w rubryce recenzenta; nowy pkt 177 (scrollytelling, sticky na `/` bez zapasu po wysokości).
